@@ -1,3 +1,5 @@
+# What is CompactStar
+
 # Summary
 
 - CompactStar engine documentation
