@@ -1,5 +1,3 @@
-# Animations
-
 This page describes the main techniques used to animate a model in a game. By animation, I mean here the manner how a character is animated, **not** the manner how an object moves in a 3d world.
 
 There are essentially 2 ways to animate a model, which are:
