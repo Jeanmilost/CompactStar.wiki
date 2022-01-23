@@ -4,6 +4,6 @@ I decided to create this wiki to speak about several techniques used in game eng
 
 ## Summary
 
-- Animations
+- [Animations](https://github.com/Jeanmilost/CompactStar/wiki/Animations)
 - [Collision detection](https://github.com/Jeanmilost/CompactStar/wiki/Collision-detection)
 - Rasterization
