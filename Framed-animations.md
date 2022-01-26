@@ -8,9 +8,9 @@ The only complexity to achieve this kind of animations is to understand how the 
 
 # Evolution of the Quake models
 
-The first Quake engine was created in the middle of the 90's. At that time, the computers were very less powerful than today, and creating a video game in a full 3d environment, including the character models, was a real challenge. However this is the feat achieved by [John Carmack](https://twitter.com/ID_AA_Carmack).
+The first Quake engine was created in the middle of the 90's. At that time, the computers were very less powerful than today, and creating a video game in a full 3d environment, including the character models, was a real challenge. However this is the feat achieved by [John Carmack](https://twitter.com/ID_AA_Carmack), which was the first developer to create a full 3d game engine, even for the models.
 
-To keep a good performance, a very few part of the calculation could be given to the models animations, and the simplest way to achieve them was to load pre-calculated geometries of each model position in the memory, and to render them in a given position determined by an index evolving in time.
+To keep a good performance, a very few part of the calculation could be grant to the models animations, and the simplest way to achieve a such task was to calculate the geometry of each model position, to load them in the memory, and to render a given position based on an index evolving in time.
 
 However this had a cost: the more complex was a model, the more memory it occupied, the more time it took to be rendered, and of course the more heavy the file was. For that reason, a such model was generally limited to a very few amount of polygons (generally until 3000), and a very limited number of frames (generally until 256). This limitation is beside probably one of the cause of the old-school aspect of these models.
 
