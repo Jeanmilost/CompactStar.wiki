@@ -20,7 +20,7 @@ Basically, the Quake models are binary files, divided in 2 main parts, which are
 
 ## Quake II
 
-With the second version of the Quake engine, several improvements were added on the original model files, although the basic idea remained the same. First, an OpenGL command system was added, allowing to organize the geometry in different manners (i.e by triangles, by triangle strip, or by triangle fan). Also, the textures and the normals table were extracted from the model itself, and were provided instead in separate files, alongside with the model file. Finally, a small script file describing animations was added.
+With the second version of the Quake engine, several improvements were added on the original model files, although the basic idea remained the same. First, an OpenGL command system was added, allowing to organize the geometry in different manners (i.e by triangles, by triangle strip, or by triangle fan). Also, the textures and the normal's table were extracted from the model itself, and were provided instead in separate files, alongside with the model file. Finally, a small script file describing animations was added.
 
 The Quake II (.md2) model support was not implemented in the CompactStar engine, because it was out of the scope of a such project, which had to be kept as simple as possible. However if you're interested, an implementation of a such reader is available [here](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD2%20reader).
 
@@ -28,6 +28,6 @@ Also, as for the Quake models, a very interesting article describing in details 
 
 ## Quake III
 
-In the 3rd version of the Quake engine, the models design began to take a new direction. Mainly, an extremely basic concept of skeleton has appeared. Indeed, the models were divided in different sub-geometries, instead of one unique geometry as in the previous model files, and bones were linking these different geometries. This way, such models were kind of hybrids, or rather precursors, of the next generation of models animations techniques which started to appear at this time.
+In the 3rd version of the Quake engine, the models design began to take a new direction. Mainly, an extremely basic concept of skeleton has appeared. Indeed, the models were divided in different sub-geometries, instead of one unique geometry as in the previous model files, and bones have appeared to connect them together. This way, such models were kind of hybrids, or rather precursors, of the next generation of models animations techniques which started to appear at this time.
 
 Work in progress...
