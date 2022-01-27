@@ -28,3 +28,6 @@ Also, as for the Quake models, a very interesting article describing in details 
 
 ## Quake III
 
+In the 3rd version of the Quake engine, the models design began to take a new direction. Mainly, an extremely basic concept of skeleton has appeared. Indeed, the models were divided in different sub-geometries, instead of one unique geometry as in the previous model files, and bones were linking these different geometries. This way, such models were kind of hybrids, or rather precursors, of the next generation of models animations techniques which started to appear at this time.
+
+Work in progress...
