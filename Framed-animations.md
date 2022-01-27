@@ -10,7 +10,7 @@ The only complexity to achieve this kind of animations is to understand how the 
 
 ## Quake I
 
-The first Quake engine was created in the middle of the 90's. At that time, the computers were very less powerful than today, and creating a video game in a full 3d environment, including the character models, was a real challenge. However this is the feat achieved by [John Carmack](https://twitter.com/ID_AA_Carmack), which was the first developer to create a full 3d game engine, even for the models.
+The first Quake engine was created in the middle of the 90's. At that time, the computers were very less powerful than today, and creating a video game in a full 3d environment, including the character models, was a real challenge. However this is the feat achieved by [John Carmack](https://en.wikipedia.org/wiki/John_Carmack), which was the first developer to create a full 3d game engine, even for the models.
 
 To keep a good performance, a very few part of the calculation could be grant to the models animations, and the simplest way to achieve a such task was to calculate the geometry of each model position, to load them in the memory, and to render a given position based on an index evolving in time.
 
@@ -29,5 +29,7 @@ Also, as for the Quake models, a very interesting article describing in details 
 ## Quake III
 
 In the 3rd version of the Quake engine, the models design began to take a new direction. Mainly, an extremely basic concept of skeleton has appeared. Indeed, the models were divided in different sub-geometries, instead of one unique geometry as in the previous model files, and bones have appeared to connect them together. This way, such models were kind of hybrids, or rather precursors, of the next generation of models animations techniques which started to appear at this time.
+
+Also, a Quake III model is no longer an unique file as in Quake I, or even a small group of files as in Quake II, but rather a kind of packed folder containing several files required for different purposes. First of all, each sub-geometry is now contained in its own .md3 file. Each of them is associated with a .skin file, which describes the resources required for each sub-geometry (e.g textures), and how it is linked with other sub-geometries. Shader files were also added, to describe how a given geometry may be rendered, and a configuration file describes the animation for each geometry. The remaining files are the texture images and other required resources.
 
 Work in progress...
