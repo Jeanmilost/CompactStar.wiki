@@ -24,7 +24,7 @@ With the second version of the Quake engine, several improvements were added on 
 
 The Quake II (.md2) model support was not implemented in the CompactStar engine, because it was out of the scope of a such project, which had to be kept as simple as possible. However if you're interested, an implementation of a such reader is available [here](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD2%20reader).
 
-Also, as for the Quake models, a very interesting article describing in details the Quake II format, as well as a step by step explanation about how to write a model reader, is available [here](http://tfc.duke.free.fr/old/models/md2.htm).
+Also, as for the Quake models, a very interesting article describing in details the Quake II format, as well as a step by step explanation about how to write a such model reader, is available [here](http://tfc.duke.free.fr/old/models/md2.htm).
 
 ## Quake III
 
