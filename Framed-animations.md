@@ -22,7 +22,7 @@ Basically, the Quake models are binary files, divided in 2 main parts, which are
 
 With the second version of the Quake engine, several improvements were added on the original model files, although the basic idea remained the same. First, an OpenGL command system was added, allowing to organize the geometry in different manners (i.e by triangles, by triangle strip, or by triangle fan). Also, the textures and the normals table were extracted from the model itself, and were provided instead in separate files, alongside with the model file. Finally, a small script file describing animations was added.
 
-The Quake II (.md2) model support was not implemented in the CompactStar engine, because it was out of the scope of a such project, which had to be kept as simple as possible. However if you're interested, I wrote a small Quake II model reader [here](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD2%20reader).
+The Quake II (.md2) model support was not implemented in the CompactStar engine, because it was out of the scope of a such project, which had to be kept as simple as possible. However if you're interested, an implementation of a such reader is available [here](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD2%20reader).
 
 Also, as for the Quake models, a very interesting article describing in details the Quake II format, as well as the step by step explanation about how to write a model reader, is available [here](http://tfc.duke.free.fr/old/models/md2.htm).
 
