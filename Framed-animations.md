@@ -8,10 +8,23 @@ The only complexity to achieve this kind of animations is to understand how the 
 
 # Evolution of the Quake models
 
+## Quake I
+
 The first Quake engine was created in the middle of the 90's. At that time, the computers were very less powerful than today, and creating a video game in a full 3d environment, including the character models, was a real challenge. However this is the feat achieved by [John Carmack](https://twitter.com/ID_AA_Carmack), which was the first developer to create a full 3d game engine, even for the models.
 
 To keep a good performance, a very few part of the calculation could be grant to the models animations, and the simplest way to achieve a such task was to calculate the geometry of each model position, to load them in the memory, and to render a given position based on an index evolving in time.
 
-However this had a cost: the more complex was a model, the more memory it occupied, the more time it took to be rendered, and of course the more heavy the file was. For that reason, a such model was generally limited to a very few amount of polygons (generally until 3000), and a very limited number of frames (generally until 256). This limitation is beside probably one of the cause of the old-school aspect of these models.
+However this had a cost: the more complex was a model, the more memory it occupied, the more time it took to be rendered, and of course the more heavy the file was. For that reason, a such model was generally limited to a very few amount of polygons (until 2048 max), and a very limited number of frames (until 256 max).
 
-Work in progress...
+Basically, the Quake models are binary files, divided in 2 main parts, which are the header and the data. The header is a kind of summary which will points on were important data starts. If you need further information, the [following article](http://tfc.duke.free.fr/coding/mdl-specs-en.html), on which I based myself to write my own source code, describes in details how a Quake model file is built.
+
+## Quake II
+
+With the second version of the Quake engine, several improvements were added on the original model files, although the basic idea remained the same. First, an OpenGL command system was added, allowing to organize the geometry in different manners (i.e by triangles, by triangle strip, or by triangle fan). Also, the textures and the normals table were extracted from the model itself, and were provided instead in separate files, alongside with the model file. Finally, a small script file describing animations was added.
+
+The Quake II (.md2) model support was not implemented in the CompactStar engine, because it was out of the scope of a such project, which had to be kept as simple as possible. However if you're interested, I wrote a small Quake II model reader [here](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD2%20reader).
+
+Also, as for the Quake models, a very interesting article describing in details the Quake II format, as well as the step by step explanation about how to write a model reader, is available [here](http://tfc.duke.free.fr/old/models/md2.htm).
+
+## Quake III
+
