@@ -32,4 +32,8 @@ In the [3rd version of the Quake engine](https://en.wikipedia.org/wiki/Quake_III
 
 Also, a Quake III model is no longer an unique file as in Quake I, or even a small group of files as in Quake II, but rather a kind of packed folder containing several files required for different purposes. First of all, each sub-geometry is now contained in its own .md3 file. Each of them is associated with a .skin file, which describes the resources required for each sub-geometry (e.g textures), and how it is linked with other sub-geometries. Shader files were also added, to describe how a given geometry may be rendered, and a configuration file describes the animation for each geometry. The remaining files are the texture images and other required resources.
 
+As for the Quake II model, the CompactStar engine doesn't implement the support of the Quake III models. However if you're interested, an implementation of a such reader is available [here](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD3%20reader).
+
+## Since Quake IV
+
 Work in progress...
