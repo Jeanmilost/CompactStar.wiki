@@ -34,6 +34,8 @@ Also, a Quake III model is no longer an unique file as in Quake I, or even a sma
 
 As for the Quake II model, the CompactStar engine doesn't implement the support of the Quake III models. However if you're interested, an implementation of a such reader is available [here](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD3%20reader).
 
-## Since Quake IV
+## Since Quake IV and beyond
+
+The new engine written by ID Software for Doom 3 and Quake IV was a new, completely rewritten version of the Quake III engine. This time it was written in c++.
 
 Work in progress...
