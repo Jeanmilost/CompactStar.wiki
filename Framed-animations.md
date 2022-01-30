@@ -40,3 +40,9 @@ Once again, the [Quake IV](https://en.wikipedia.org/wiki/Quake_4) game came with
 
 However a very interesting description about this format is available [here](http://tfc.duke.free.fr/coding/md5-specs-en.html).
 
+# How the Quake models are implemented in CompactStar
+
+Mainly the model reader is written in the [mdl.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Mdl.c) and [mdl.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Mdl.h) files. This code reads a Quake .mdl file, and populate a `CSR_MDL` structure, which contains the data the renderer will use to draw the model.
+
+Work in progress...
+
