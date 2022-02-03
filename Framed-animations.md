@@ -42,7 +42,29 @@ However a very interesting description about this format is available [here](htt
 
 # How the Quake models are implemented in CompactStar
 
+First of all, I don't pretend to explain here the .mdl format itself, [this](http://tfc.duke.free.fr/coding/mdl-specs-en.html) excellent document, on which I based all my work, will do it better than anything I would be able to describe. If you're unfamiliar with this file format, I suggest you to take a look on it before continuing with the below explanations.
+
 Mainly the model reader is written in the [mdl.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Mdl.c) and [mdl.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Mdl.h) files. This code reads a Quake .mdl file, and populate a `CSR_MDL` structure, which contains the data the renderer will use to draw the model.
 
-Work in progress...
+Take a look to the `CSR_MDL` structure:
 
+```c
+/**
+* Quake I (.mdl) model
+*/
+typedef struct
+{
+    CSR_Model*           m_pModel;
+    size_t               m_ModelCount;
+    CSR_Animation_Frame* m_pAnimation;
+    size_t               m_AnimationCount;
+    CSR_Skin*            m_pSkin;
+    size_t               m_SkinCount;
+} CSR_MDL;
+```
+
+The most interesting part of this structure is the `m_pModel` member. It's a collection of ready-to-be-rendered models, in other words the geometries of each animation frames. The `m_ModelCount` member contains the number of frames contained in the model.
+
+**NOTE** the `CSR_Model` structure is a generic structure containing a collection of meshes. Each mesh is contained in a `CSR_Mesh` structure, which is composed by one or several vertex buffers, and a skin containing the textures.
+
+Work in progress...
