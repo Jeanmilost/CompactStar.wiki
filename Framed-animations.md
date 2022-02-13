@@ -63,11 +63,11 @@ typedef struct
 } CSR_MDL;
 ```
 
-The most interesting part of this structure is the `m_pModel` member. It's a collection of ready-to-be-rendered models, in other words the geometries of each animation frames. The `m_ModelCount` member contains the number of frames contained in the model.
+The most interesting part of this structure is the `m_pModel` member. It's a collection of ready-to-be-rendered models, in other words the geometries of each animation frames. The `m_ModelCount` member contains the number of geometries contained in the collection.
 
 **NOTE** the `CSR_Model` structure is a generic structure containing a collection of meshes. Each mesh is contained in a `CSR_Mesh` structure, which is composed by one or several vertex buffers, and a skin containing the textures.
 
-The `m_pAnimation` member is an collection of `CSR_Animation_Frame` structure, and each of them describes one animation, which is composed by the start and end indices, related to the `m_pModel` member, as well as an optional name, which may be useful to retrieve one animation in the collection. The `CSR_Animation_Frame` structure itself is declared in the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) file.
+The `m_pAnimation` member is an collection of `CSR_Animation_Frame` structure, and each of them describes one animation, which is composed by the start and end indices, related to the `m_pModel` member, as well as an optional name, which may be useful to retrieve one animation in the collection. The `m_AnimationCount` member contains the number of animations contained in the collection. The `CSR_Animation_Frame` structure itself is declared in the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) file.
 
 ```c
 /**
@@ -81,7 +81,7 @@ typedef struct
 } CSR_Animation_Frame;
 ```
 
-Finally, the `m_pSkin` member is a collection of `CSR_Skin` structure, which contains the model textures. Normally a .mdl model contains only one texture, but the texture itself may be animated, it's the reason why the `m_pSkin` is a collection, and why the `CSR_Skin` structure contains a `m_Time` member, which represents the time before the next texture should be painted. The `CSR_Skin` structure itself is declared in the [CSR_Texture.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Texture.h) file.
+Finally, the `m_pSkin` member is a collection of `CSR_Skin` structure, which contains the model textures. Normally a .mdl model contains only one texture, but the texture itself may be animated, it's the reason why the `m_pSkin` is a collection, and why the `CSR_Skin` structure contains a `m_Time` member, which represents the time before the next texture should be painted. The `m_SkinCount` member contains the number of skins contained in the collection. The `CSR_Skin` structure itself is declared in the [CSR_Texture.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Texture.h) file.
 
 ```c
 /**
@@ -163,7 +163,7 @@ Or in the in the csrMetalDrawMDL() function of the [CSR_Renderer_Metal.mm](https
 
     // normally each mesh should contain only one vertex buffer
     if (pMesh->m_Count != 1)
-        // unsupported if not (because cannot know which texture should be binded. If a such model
+        // unsupported if not (because cannot know which texture should be bind. If a such model
         // exists, a custom version of this function should also be written for it)
         return;
 
