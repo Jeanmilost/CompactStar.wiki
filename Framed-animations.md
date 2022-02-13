@@ -67,4 +67,18 @@ The most interesting part of this structure is the `m_pModel` member. It's a col
 
 **NOTE** the `CSR_Model` structure is a generic structure containing a collection of meshes. Each mesh is contained in a `CSR_Mesh` structure, which is composed by one or several vertex buffers, and a skin containing the textures.
 
+The `m_pAnimation` member is an collection of `CSR_Animation_Frame` structure, and each of them describes one animation, which is composed by the start and end indices, related to the `m_pModel` member, as well as an optional name, which may be useful to retrieve one animation in the collection. The `CSR_Animation_Frame` structure itself is declared in the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) file.
+
+```
+/**
+* Model animation (based on frames)
+*/
+typedef struct
+{
+    char   m_Name[16];
+    size_t m_Start;
+    size_t m_End;
+} CSR_Animation_Frame;
+```
+
 Work in progress...
