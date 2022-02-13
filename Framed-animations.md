@@ -69,7 +69,7 @@ The most interesting part of this structure is the `m_pModel` member. It's a col
 
 The `m_pAnimation` member is an collection of `CSR_Animation_Frame` structure, and each of them describes one animation, which is composed by the start and end indices, related to the `m_pModel` member, as well as an optional name, which may be useful to retrieve one animation in the collection. The `CSR_Animation_Frame` structure itself is declared in the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) file.
 
-```
+```c
 /**
 * Model animation (based on frames)
 */
