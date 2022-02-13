@@ -116,7 +116,7 @@ void csrOpenGLDrawMDL(const CSR_MDL*          pMDL,
 
     // normally each mesh should contain only one vertex buffer
     if (pMesh->m_Count != 1)
-        // unsupported if not (because cannot know which texture should be bind. If a such model
+        // unsupported if not (because cannot know which texture should be binded. If a such model
         // exists, a custom version of this function should also be written for it)
         return;
 
@@ -163,7 +163,7 @@ Or in the in the csrMetalDrawMDL() function of the [CSR_Renderer_Metal.mm](https
 
     // normally each mesh should contain only one vertex buffer
     if (pMesh->m_Count != 1)
-        // unsupported if not (because cannot know which texture should be bind. If a such model
+        // unsupported if not (because cannot know which texture should be binded. If a such model
         // exists, a custom version of this function should also be written for it)
         return;
 
@@ -187,4 +187,136 @@ Or in the in the csrMetalDrawMDL() function of the [CSR_Renderer_Metal.mm](https
 
 # About the interpolation
 
-Work in progress...
+The interpolation is a technique allowing to turn the model animation smoother, by blending 2 vertex buffers together in order to generate an intermediate buffer, which will be rendered.
+
+The best way to implement a such technique would be to write it in a Shader program, for that reason it was not currently implemented in the CompactStar engine. However you may find below a simple (but not very efficient) example function from my [.md2 reader demo project](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD2%20reader), showing how a such interpolation may be implemented:
+
+```cpp
+QR_Int32 QR_MD2::Interpolate(const QR_Float& position, const QR_Mesh& mesh1,
+        const QR_Mesh& mesh2, QR_Mesh& result)
+{
+    // get vertices count
+    const QR_SizeT count = mesh1.size();
+
+    // are mesh compatible?
+    if (count != mesh2.size())
+        return QR_MD2Common::IE_C_IncompatibleVertices;
+
+    // iterate through mesh to interpolate
+    for (QR_SizeT i = 0; i < count; ++i)
+    {
+        // are frame compatibles?
+        if (!mesh1[i]->CompareFormat(*mesh2[i]))
+            return QR_MD2Common::IE_C_IncompatibleFrames;
+
+        // not a 3D coordinate?
+        if (mesh1[i]->m_CoordType != QR_Vertex::IE_VC_XYZ)
+            return QR_MD2Common::IE_C_Not3DCoords;
+
+        // create and populate new interpolation vertex
+        std::auto_ptr<QR_Vertex> pVertex(new QR_Vertex());
+        pVertex->m_Stride    = mesh1[i]->m_Stride;
+        pVertex->m_Type      = mesh1[i]->m_Type;
+        pVertex->m_Format    = mesh1[i]->m_Format;
+        pVertex->m_CoordType = mesh1[i]->m_CoordType;
+
+        // get vertex buffer data count
+        const QR_SizeT bufferCount = mesh1[i]->m_Buffer.size();
+
+        // iterate through vertex buffer content
+        for (QR_SizeT j = 0; j < bufferCount; j += mesh1[i]->m_Stride)
+        {
+            QR_UInt32 index = 3;
+
+            // get positions
+            QR_Vector3DP srcVec(mesh1[i]->m_Buffer[j],
+                                mesh1[i]->m_Buffer[j + 1],
+                                mesh1[i]->m_Buffer[j + 2]);
+            QR_Vector3DP dstVec(mesh2[i]->m_Buffer[j],
+                                mesh2[i]->m_Buffer[j + 1],
+                                mesh2[i]->m_Buffer[j + 2]);
+
+            // interpolate positions
+            QR_Vector3DP vec = srcVec.Interpolate(dstVec, position);
+
+            // set interpolated positions in destination buffer
+            pVertex->m_Buffer.push_back(vec.m_X);
+            pVertex->m_Buffer.push_back(vec.m_Y);
+            pVertex->m_Buffer.push_back(vec.m_Z);
+
+            // do include normals?
+            if (mesh1[i]->m_Format & QR_Vertex::IE_VF_Normals)
+            {
+                // get normals
+                QR_Vector3DP srcNormal(mesh1[i]->m_Buffer[j + index],
+                                       mesh1[i]->m_Buffer[j + index + 1],
+                                       mesh1[i]->m_Buffer[j + index + 2]);
+                QR_Vector3DP dstNormal(mesh2[i]->m_Buffer[j + index],
+                                       mesh2[i]->m_Buffer[j + index + 1],
+                                       mesh2[i]->m_Buffer[j + index + 2]);
+
+                // interpolate normals
+                QR_Vector3DP normal = srcNormal.Interpolate(dstNormal, position);
+
+                // set interpolated normals in destination buffer
+                pVertex->m_Buffer.push_back(normal.m_X);
+                pVertex->m_Buffer.push_back(normal.m_Y);
+                pVertex->m_Buffer.push_back(normal.m_Z);
+
+                index += 3;
+            }
+
+            // do include texture coordinates?
+            if (mesh1[i]->m_Format & QR_Vertex::IE_VF_TexCoords)
+            {
+                // copy texture coordinates from source
+                pVertex->m_Buffer.push_back(mesh1[i]->m_Buffer[j + index]);
+                pVertex->m_Buffer.push_back(mesh1[i]->m_Buffer[j + index + 1]);
+
+                index += 2;
+            }
+
+            // do include colors?
+            if (mesh1[i]->m_Format & QR_Vertex::IE_VF_Colors)
+            {
+                // copy color from source
+                pVertex->m_Buffer.push_back(mesh1[i]->m_Buffer[j + index]);
+                pVertex->m_Buffer.push_back(mesh1[i]->m_Buffer[j + index + 1]);
+                pVertex->m_Buffer.push_back(mesh1[i]->m_Buffer[j + index + 2]);
+                pVertex->m_Buffer.push_back(mesh1[i]->m_Buffer[j + index + 3]);
+            }
+        }
+
+        // add interpolated mesh to output list
+        result.push_back(pVertex.get());
+        pVertex.release();
+    }
+
+    return QR_MD2Common::IE_C_Success;
+}
+```
+
+And below is the `Interpolate()` function itself, as implemented in the `QR_Vector3D` class:
+
+```cpp
+template <class T>
+QR_Vector3D<T> QR_Vector3D<T>::Interpolate(const QR_Vector3D<T>& other,
+                                           const QR_Float&       position) const
+{
+    // is position out of bounds? Limit to min or max values in this case
+    if (position < 0.0f)
+        return *this;
+    else
+    if (position > 1.0f)
+        return other;
+
+    QR_Vector3D<T> interpolation;
+
+    // calculate interpolation
+    interpolation.m_X = m_X + position * (other.m_X - m_X);
+    interpolation.m_Y = m_Y + position * (other.m_Y - m_Y);
+    interpolation.m_Z = m_Z + position * (other.m_Z - m_Z);
+
+    return interpolation;
+}
+```
