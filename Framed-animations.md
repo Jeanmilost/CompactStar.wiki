@@ -81,4 +81,106 @@ typedef struct
 } CSR_Animation_Frame;
 ```
 
-Work in progress...
+Finally, the `m_pSkin` member is a collection of `CSR_Skin` structure, which contains the model textures. Normally a .mdl model contains only one texture, but the texture itself may be animated, it's the reason why the `m_pSkin` is a collection, and why the `CSR_Skin` structure contains a `m_Time` member, which represents the time before the next texture should be painted. The `CSR_Skin` structure itself is declared in the [CSR_Texture.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Texture.h) file.
+
+```c
+/**
+* Skin
+*/
+typedef struct
+{
+    CSR_Texture m_Texture;
+    CSR_Texture m_BumpMap;
+    CSR_Texture m_CubeMap;
+    double      m_Time;
+} CSR_Skin;
+```
+
+The `CSR_MDL` structure is used by the renderer to draw the model, either in the csrOpenGLDrawMDL() function of the [CSR_Renderer_OpenGL.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Renderer_OpenGL.c) file:
+
+```c
+void csrOpenGLDrawMDL(const CSR_MDL*          pMDL,
+                      const CSR_OpenGLShader* pShader,
+                      const CSR_Array*        pMatrixArray,
+                            size_t            skinIndex,
+                            size_t            modelIndex,
+                            size_t            meshIndex,
+                      const CSR_fOnGetID      fOnGetID)
+{
+    // get the current model mesh to draw
+    const CSR_Mesh* pMesh = csrMDLGetMesh(pMDL, modelIndex, meshIndex);
+
+    // found it?
+    if (!pMesh)
+        return;
+
+    // normally each mesh should contain only one vertex buffer
+    if (pMesh->m_Count != 1)
+        // unsupported if not (because cannot know which texture should be bind. If a such model
+        // exists, a custom version of this function should also be written for it)
+        return;
+
+    // can use texture?
+    if (fOnGetID && pMesh->m_pVB->m_Format.m_HasTexCoords && skinIndex < pMDL->m_SkinCount)
+    {
+        // get the OpenGL identifier matching with the texture
+        const CSR_OpenGLID* pTextureID = (CSR_OpenGLID*)fOnGetID(&pMDL->m_pSkin[skinIndex].m_Texture);
+
+        // found it?
+        if (pTextureID && (GLuint)pTextureID->m_ID != M_CSR_Error_Code)
+        {
+            // select the texture sampler to use (GL_TEXTURE0 for normal textures)
+            glActiveTexture(GL_TEXTURE0);
+            glUniform1i(pShader->m_TextureSlot, GL_TEXTURE0);
+
+            // bind the texture to use
+            glBindTexture(GL_TEXTURE_2D, pTextureID->m_ID);
+        }
+    }
+
+    // draw the model mesh
+    csrOpenGLDrawMesh(pMesh, pShader, pMatrixArray, fOnGetID);
+}
+```
+
+Or in the in the csrMetalDrawMDL() function of the [CSR_Renderer_Metal.mm](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Renderer_Metal.mm) file:
+
+```mm
+- (void) csrMetalDrawMDL :(const CSR_MDL* _Nullable)pMDL
+                         :(const void* _Nullable)pShader
+                         :(const CSR_Array* _Nullable)pMatrixArray
+                         :(size_t)skinIndex
+                         :(size_t)modelIndex
+                         :(size_t)meshIndex
+                         :(const CSR_fOnGetID _Nullable)fOnGetID
+{
+    // get the current model mesh to draw
+    const CSR_Mesh* pMesh = csrMDLGetMesh(pMDL, modelIndex, meshIndex);
+
+    // found it?
+    if (!pMesh)
+        return;
+
+    // normally each mesh should contain only one vertex buffer
+    if (pMesh->m_Count != 1)
+        // unsupported if not (because cannot know which texture should be binded. If a such model
+        // exists, a custom version of this function should also be written for it)
+        return;
+
+    // can use texture?
+    if (fOnGetID && pMesh->m_pVB->m_Format.m_HasTexCoords && skinIndex < pMDL->m_SkinCount)
+    {
+        // get the OpenGL identifier matching with the texture
+        const id<MTLTexture> pTexture =
+                (__bridge id<MTLTexture>)fOnGetID(&pMDL->m_pSkin[skinIndex].m_Texture);
+
+        // found it?
+        if (pTexture && m_pRenderEncoder)
+            // bind the model texture
+            [m_pRenderEncoder setFragmentTexture:pTexture atIndex:0];
+    }
+
+    // draw the model mesh
+    [self csrMetalDrawMesh :pMesh :pShader :pMatrixArray :fOnGetID];
+}
+```
