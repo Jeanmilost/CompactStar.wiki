@@ -189,6 +189,8 @@ Or in the in the csrMetalDrawMDL() function of the [CSR_Renderer_Metal.mm](https
 
 The interpolation is a technique allowing to turn the model animation smoother, by blending 2 vertex buffers together in order to generate an intermediate buffer, which will be rendered.
 
+![Interpolation](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/FramedInterpolation.png)
+
 The best way to implement a such technique would be to write it in a Shader program, for that reason it was not currently implemented in the CompactStar engine. However you may find below a simple (but not very efficient) example function from my [.md2 reader demo project](https://github.com/Jeanmilost/Demos/tree/master/Embarcadero/OpenGL/MD2%20reader), showing how a such interpolation may be implemented:
 
 ```cpp
