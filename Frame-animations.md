@@ -1,6 +1,6 @@
 # Introduction
 
-![Framed image animation](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/frames.png)
+![Frame animation image](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/frames.png)
 
 Sometimes an image says more than 1000 words. As you can see above, an animated model based on frames is just a rendering of this model in a given position, based on an index changing in time. It's the exact same technique used since as very long time - in fact since the first video games were created - to animate [2d sprites](https://thatgamesguy.co.uk/cpp-game-dev-11/), but applied to 3d models.
 
