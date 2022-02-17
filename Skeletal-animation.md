@@ -3,7 +3,7 @@
 <img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/RiggedModel.png" align="left"/>
 A skeletal animation, also called rigging, is a technique consisting to animate a model by linking a skeleton, which is in fact a matrix hierarchy (in this context a matrix is named a bone), to a vertex buffer. Basically a such animation contains 3 important concepts: A <b>skeleton</b>, <b>weights</b> and a <b>vertex buffer</b>.
 <br/><br/>
-The skeletal animations appeared soon in the 3d engines development. One of the first game supporting a such technique was <a href="https://en.wikipedia.org/wiki/Half-Life_(video_game)">Half Life</a>, indeed the <a href="https://en.wikipedia.org/wiki/GoldSrc">GoldSrc engine</a>, which was a highly modified version of the Quake I and Quake II engines, contained several important improvements, among others the facial and skeletal animations for the models.
+The skeletal animations appeared soon in the 3d engines development. One of the first game supporting a such technique was <a href="https://en.wikipedia.org/wiki/Half-Life_(video_game)">Half Life</a>, indeed the <a href="https://en.wikipedia.org/wiki/GoldSrc">GoldSrc engine</a>, which was a highly modified version of the both Quake I and Quake II engines, contained several important improvements, among others the facial and skeletal animations for the models.
 <br/><br/>
 Today a huge number of popular model files, proprietary or open-source, embed data for skeletal animations, among others the most widely used, as e.g:
 <ul>
@@ -17,8 +17,11 @@ Many of these file formats provide their own SDK. However the CompactStar engine
 <br/><br/>
 <b>Note</b> that I also wrote several c++ demos, containing a standalone reader, for the following formats: [DirectX](https://github.com/Jeanmilost/Demos/tree/master/Visual%20Studio/OpenGL/X), [Filmbox](https://github.com/Jeanmilost/Demos/tree/master/Visual%20Studio/OpenGL/FBX) and [MakeHuman](https://github.com/Jeanmilost/MakeHuman).
 
-# The skeleton
+# Basic concepts
 
-A skeleton is a hierarchy of bones. A bone itself is simply a matrix, which contains a local transformation to apply to a group of vertices in the vertex buffer.
+A skeletal animation depends on 3 basic concepts: a skeleton, a vertex buffer, and the weights which are linking the skeleton and the vertex buffer together.
+
+## The skeleton
+A skeleton is a hierarchy of bones. In this context, what is named a bone is simply a 4x4 matrix, which contains a local transformation to apply to a group of vertices in the vertex buffer. When a transformation should be applied, a final matrix is calculated, based on the current bone, its hierarchy, and a special matrix called the invert bind matrix, which should be used to put the bone in the local weight space.
 
 Work in progress...
