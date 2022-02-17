@@ -5,7 +5,7 @@ A skeletal animation, also called rigging, is a technique consisting to animate 
 <br/><br/>
 The skeletal animations appeared soon in the 3d engines development. One of the first game supporting a such technique was <a href="https://en.wikipedia.org/wiki/Half-Life_(video_game)">Half Life</a>, indeed the <a href="https://en.wikipedia.org/wiki/GoldSrc">GoldSrc engine</a>, which was a highly modified version of the Quake I and Quake II engines, contained several important improvements, among others the facial and skeletal animations for the models.
 <br/><br/>
-Today a huge number of popular model files embed data for skeletal animations, among others the most widely used, as e.g:
+Today a huge number of popular model files, proprietary or open-source, embed data for skeletal animations, among others the most widely used, as e.g:
 <ul>
     <li>The <a href="https://www.autodesk.com/products/fbx/overview">Autodesk Filmbox</a> (.fbx) format</li>
     <li>The <a href="http://www.opencollada.org/">Collada</a> (.dae) format</li>
