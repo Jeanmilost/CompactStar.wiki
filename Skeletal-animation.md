@@ -13,7 +13,7 @@ Today a huge number of popular model files, proprietary or open-source, embed da
     <li> The <a href="http://tfc.duke.free.fr/coding/md5-specs-en.html">Quake 4 (.md5)</a> format</li>
 </ul>
 
-Many of these file formats provide their own SDK. However the CompactStar engine contains a standalone (but very basic and incomplete) reader for the DirectX and Collada file formats. The reason was because I needed to remain as independent as possible to third-party SDKs (because the CompactStar may be used in very small embeded compilers like the [Mobile C Compiler](https://apps.apple.com/us/app/mobile-c-c-c-compiler/id1090924591)), and because I was interested to learn how these animation systems were working.
+Many of these file formats provide their own SDK. However the CompactStar engine contains a standalone (but very basic and incomplete) reader for the DirectX and Collada file formats. The reason was because I needed to remain as independent as possible from third-party SDKs (because the CompactStar may be used in very small embeded compilers like the [Mobile C Compiler](https://apps.apple.com/us/app/mobile-c-c-c-compiler/id1090924591)), and because I was interested to learn how these animation systems were working.
 <br/><br/>
 <b>Note</b> that I also wrote several c++ demos, containing a standalone reader, for the following formats: [DirectX](https://github.com/Jeanmilost/Demos/tree/master/Visual%20Studio/OpenGL/X), [Filmbox](https://github.com/Jeanmilost/Demos/tree/master/Visual%20Studio/OpenGL/FBX) and [MakeHuman](https://github.com/Jeanmilost/MakeHuman).
 
