@@ -22,11 +22,29 @@ Many of these file formats provide their own SDK. However the CompactStar engine
 A skeletal animation depends on 3 basic concepts: a skeleton, a vertex buffer, and the weights which are linking the skeleton and the vertex buffer together.
 
 ## The skeleton
+<img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/Skeleton.png" align="left"/>
 A skeleton is a hierarchy of bones. In this context, what is named a bone is simply a 4x4 matrix, which contains a local transformation to apply to a group of vertices in the vertex buffer. When a transformation should be applied, a final matrix is calculated, based on the current bone, its hierarchy, and a special matrix called the invert bind matrix, which should be used to put the bone in the local weight space.
+<br/><br/>
+<br/><br/>
+<br/><br/>
+<br/><br/>
+<br/><br/>
 
 ## The vertex buffer
+<img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/T-Pose.png" align="left"/>
 The vertex buffer is the vertex list representing the model geometry.
+<br/><br/>
+<br/><br/>
+<br/><br/>
+<br/><br/>
 
 ## The weights
+<img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/BonesAndWeights.png" align="left"/>
+<br/><br/>
+<br/><br/>
+<br/><br/>
+<br/><br/>
+<br/><br/>
+<br/><br/>
 
 Work in progress...
