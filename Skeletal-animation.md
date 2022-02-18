@@ -24,4 +24,9 @@ A skeletal animation depends on 3 basic concepts: a skeleton, a vertex buffer, a
 ## The skeleton
 A skeleton is a hierarchy of bones. In this context, what is named a bone is simply a 4x4 matrix, which contains a local transformation to apply to a group of vertices in the vertex buffer. When a transformation should be applied, a final matrix is calculated, based on the current bone, its hierarchy, and a special matrix called the invert bind matrix, which should be used to put the bone in the local weight space.
 
+## The vertex buffer
+The vertex buffer is the vertex list representing the model geometry.
+
+## The weights
+
 Work in progress...
