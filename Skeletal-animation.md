@@ -27,13 +27,9 @@ A such animation may also be interpolated, in this case, it's enough to mix the 
 ## The vertex buffer
 <img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/T-Pose.png" align="left"/>The vertex buffer contains the model geometry. It is represented in a default pose, commonly a so called T-Pose.
 
-**
+The content of the vertex buffer itself depends on the model format, each file type provides its own standard. Normally the skeleton and the weights are applied only to the vertices, the other values aren't modified.
 
-**
-
-**
-
-**
+As for the frame animations and their [interpolations](https://github.com/Jeanmilost/CompactStar/wiki/Frame-animation#about-the-interpolation), a good 3d engine should apply the mathematics relatives to the skeletal animation on the GPU side, in other words in a Shader program. However the CompactStar Engine applies these calculation on the CPU side, because this code is first of all experimental (i.e. targeted to learn something), and I wanted to keep it as simple and understandable as possible.
 
 ## The weights
 <img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/BonesAndWeights.png" align="left"/>Work in progress...
