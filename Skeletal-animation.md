@@ -43,6 +43,31 @@ The weights are also commonly associated with a special matrix called the bind p
 Here is a [document](https://digitalrune.github.io/DigitalRune-Documentation/html/47e63a0f-e347-43fa-802e-bff707e804b6.htm) describing the concepts associated to the skeletal animation, and their descriptions. Also this other [document](https://veeenu.github.io/blog/implementing-skeletal-animation/) describes in details the basis to implement a skeletal animation.
 
 # How the skeletal animations are implemented in CompactStar
-The CompactStar Engine contains a very basic reader for the DirectX (.x) and the Collada (.dae) model formats. I'll not describe in details how these formats are built, but their source code is contained in the [CSR_X.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.c) and the [CSR_X.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.h) files for the DirectX format, and the [CSR_Collada.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.c) and [CSR_Collada.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.h) for the Collada format. As for the Quake model format, these readers provide common data which may be interpreted and rendered by the engine.
+The CompactStar Engine contains a very basic reader for the DirectX (.x) and the Collada (.dae) model formats. I'll not describe in details how these formats are built, but their source code is contained in the [CSR_X.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.c) and the [CSR_X.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.h) files for the DirectX format, and the [CSR_Collada.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.c) and [CSR_Collada.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.h) for the Collada format. As for the Quake model format, these readers populate a data structure which may be interpreted and rendered by the engine.
+
+These data structures also contain some common structures, which are implemented in the [CSR_Model.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.c) and the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) files.
+
+## The DirectX model
+Take a look to the `CSR_X` structure:
+```c
+/**
+* DirectX (.x) model
+*@note Each mesh is connected to its own weights count and skeleton, sorted in the same order in each list
+*/
+typedef struct
+{
+    CSR_Mesh*               m_pMesh;               // meshes composing the model
+    size_t                  m_MeshCount;           // mesh item count
+    CSR_Skin_Weights_Group* m_pMeshWeights;        // mesh skin weights, in the same order as meshes
+    size_t                  m_MeshWeightsCount;    // mesh skin weights item count
+    CSR_Bone_Mesh_Binding*  m_pMeshToBoneDict;     // mesh to bone dictionary
+    size_t                  m_MeshToBoneDictCount; // mesh to bone dictionary item count
+    CSR_Bone*               m_pSkeleton;           // model skeleton
+    CSR_AnimationSet_Bone*  m_pAnimationSet;       // set of animations to apply to bones
+    size_t                  m_AnimationSetCount;   // animation set count
+    int                     m_MeshOnly;            // if activated, only the mesh will be drawn. All other data will be ignored
+    int                     m_PoseOnly;            // if activated, the model will take the default pose but will not be animated
+} CSR_X;
+```
 
 Work in progress...
