@@ -18,7 +18,7 @@ Many of these file formats provide their own SDK. However the CompactStar engine
 A skeletal animation depends on 3 basic concepts: a skeleton, a vertex buffer, and the weights which are linking the skeleton and the vertex buffer together.
 
 ## The skeleton
-<img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/Skeleton.png" align="left"/>A skeleton is a hierarchy of bones. In this context, what is named a bone is simply a 4x4 matrix, which contains a local transformation to apply to a group of vertices in the vertex buffer. When a transformation should be applied, a final matrix is calculated, based on the current bone, its hierarchy, and a special matrix called the invert bind matrix, which should be used to put the bone in the local weight space.
+<img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/Skeleton.png" align="left"/>A skeleton is a hierarchy of bones. In this context, what is named a bone is simply a 4x4 matrix, which contains a local transformation to apply to a group of vertices in the vertex buffer. When a transformation should be applied, a final matrix is calculated, based on the current bone, its hierarchy, and a special matrix called the bind pose matrix, which should be used to put the bone in the local weight space.
 
 All the model animations are performed through the skeleton. Commonly the animation data contain the state of each bone linked to a time key. This is why skeletal animations allow a great flexibility, once implemented, because create a new animation and rig it to the skeleton is a very easy task, and requires much less resources than a [frame animation](https://github.com/Jeanmilost/CompactStar/wiki/Frame-animation).
 
@@ -31,5 +31,18 @@ The content of the vertex buffer itself depends on the model format, each file t
 
 As for the frame animations and their [interpolations](https://github.com/Jeanmilost/CompactStar/wiki/Frame-animation#about-the-interpolation), a good 3d engine should apply the mathematics relatives to the skeletal animation on the GPU side, in other words in a Shader program. However the CompactStar Engine applies these calculation on the CPU side, because this code is first of all experimental (i.e. targeted to learn something), and I wanted to keep it as simple and understandable as possible.
 
+Although I will not further develop this last point, there are several documents available on the web about how to implement a such Shader program, like [this one](https://www.khronos.org/opengl/wiki/Skeletal_Animation), [this one](https://wickedengine.net/2017/09/09/skinning-in-compute-shader/), or [this one](http://voxels.blogspot.com/2014/03/skinned-skeletal-animation-tutorial.html).
+
 ## The weights
-<img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/BonesAndWeights.png" align="left"/>Work in progress...
+<img src="https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/BonesAndWeights.png" align="left"/>The weights are a kind of relation between the bones and the vertices. They may be described as the force of influence that a bone has on a vertex. The higher the weight value, the more the vertex is influenced by the bone. I represented a such relation in blue on the left image.
+
+A bone may own several weights, and a vertex may have several weights influencing it.
+
+The weights are also commonly associated with a special matrix called the bind pose matrix. It is used to transform the position, orientation and scale of a bone relative to its parent bone or relative to the model space.
+
+Here is a [document](https://digitalrune.github.io/DigitalRune-Documentation/html/47e63a0f-e347-43fa-802e-bff707e804b6.htm) describing the concepts associated to the skeletal animation, and their descriptions. Also this other [document](https://veeenu.github.io/blog/implementing-skeletal-animation/) describes in details the basis to implement a skeletal animation.
+
+# How the skeletal animations are implemented in CompactStar
+The CompactStar Engine contains a very basic reader for the DirectX (.x) and the Collada (.dae) model formats. I'll not describe in details how these formats are built, but their source code is contained in the [CSR_X.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.c) and the [CSR_X.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.h) files for the DirectX format, and the [CSR_Collada.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.c) and [CSR_Collada.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.h) for the Collada format. As for the Quake model format, these readers provide common data which may be interpreted and rendered by the engine.
+
+Work in progress...
