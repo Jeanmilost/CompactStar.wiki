@@ -110,5 +110,155 @@ The `m_pAnimationSet` member contains a collection of matrices to apply to the b
 And finally, the `m_MeshOnly` and `m_PoseOnly` indicate whether the reader should read only the geometry or the default pose, including the skeleton, but without the animations.
 
 ## The common structures
+The model common structures are implemented in the [CSR_Model.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.c) and the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) files.
+
+These structures are common to each model formats and may be used as a base to work with them.
+
+The first important structures are the `CSR_Bone` and the `CSR_Skeleton` ones. The `CSR_Skeleton` is a binary tree containing `CSR_Bone` structures as nodes.
+
+Take a look to the `CSR_Bone` structure:
+```c
+/**
+* Bone, it's a local transformation to apply to a mesh and belonging to a skeleton
+*/
+typedef struct CSR_tagBone
+{
+           char*        m_pName;         // bone name
+           CSR_Matrix4  m_Matrix;        // matrix containing the bone transformation to apply
+    struct CSR_tagBone* m_pParent;       // bone parent, root bone if 0
+    struct CSR_tagBone* m_pChildren;     // bone children
+           size_t       m_ChildrenCount; // bone children count
+           void*        m_pCustomData;   // additional custom data. Be careful, this data may not be released internally
+} CSR_Bone;
+```
+
+The `m_Matrix` member is the bone matrix, which contains the transformation to apply to the vertices group influenced through the weights. The `m_pParent` and `m_pChildren` members contains the node parent and children relationship, and the `m_ChildrenCount` member indicates how many children the node contains. The `m_pCustomData` member contains a special data, which depends on the model format implementation. It may or may not be used. Finally the `m_pName` member is the bone name, as read from the model file, and used to search the bone to link it with the weights and geometries with which it is associated.
+
+```c
+/**
+* Skeleton, it's a set of local transformations named bones
+*/
+typedef struct
+{
+    char*       m_pId;           // skeleton identifier
+    char*       m_pTarget;       // target weights identifier
+    CSR_Bone*   m_pRoot;         // root bone
+    CSR_Matrix4 m_InitialMatrix; // initial matrix
+} CSR_Skeleton;
+```
+
+```c
+/**
+* Binding between a bone and a mesh
+*/
+typedef struct
+{
+    CSR_Bone* m_pBone;     // bone binded with mesh
+    size_t    m_MeshIndex; // mesh index binded with bone
+} CSR_Bone_Mesh_Binding;
+```
+
+```c
+/**
+* Skin weights index table
+*/
+typedef struct
+{
+    size_t* m_pData; // indices of the vertices to modify in the source mesh
+    size_t  m_Count; // indices count
+} CSR_Skin_Weight_Index_Table;
+```
+
+```c
+/**
+* Skin weights, it's a group of vertices influenced by a bone
+*/
+typedef struct
+{
+    char*                        m_pBoneName;       // linked bone name
+    CSR_Bone*                    m_pBone;           // linked bone
+    CSR_Matrix4                  m_Matrix;          // matrix to transform the mesh vertices to the bone space
+    size_t                       m_MeshIndex;       // source mesh index
+    CSR_Skin_Weight_Index_Table* m_pIndexTable;     // table containing the indices of the vertices to modify in the source mesh
+    size_t                       m_IndexTableCount; // mesh indices count
+    float*                       m_pWeights;        // weights indicating the bone influence on vertices, between 0.0f and 1.0f
+    size_t                       m_WeightCount;     // weight count
+} CSR_Skin_Weights;
+```
+
+```c
+/**
+* Skin weights group
+*@note Generally used to contain all skin weights belonging to a mesh
+*/
+typedef struct
+{
+    CSR_Skin_Weights* m_pSkinWeights; // skin weights list
+    size_t            m_Count;        // skin weights count
+} CSR_Skin_Weights_Group;
+```
+
+```c
+/**
+* Animation key type
+*/
+typedef enum
+{
+    CSR_KT_Unknown  = -1,
+    CSR_KT_Rotation =  0,
+    CSR_KT_Scale    =  1,
+    CSR_KT_Position =  2,
+    CSR_KT_Matrix   =  4
+} CSR_EAnimKeyType;
+```
+
+```c
+/**
+* Animation key, may be a rotation, a translation, a scale, a matrix, ...
+*/
+typedef struct
+{
+    size_t m_Frame;
+    float* m_pValues;
+    size_t m_Count;
+} CSR_AnimationKey;
+```
+
+```c
+/**
+* Animation key list
+*/
+typedef struct
+{
+    CSR_EAnimKeyType  m_Type;
+    CSR_AnimationKey* m_pKey;
+    size_t            m_Count;
+    int               m_ColOverRow;
+} CSR_AnimationKeys;
+```
+
+```c
+/**
+* Animation (based on bones)
+*/
+typedef struct
+{
+    char*              m_pBoneName;
+    CSR_Bone*          m_pBone;
+    CSR_AnimationKeys* m_pKeys;
+    size_t             m_Count;
+} CSR_Animation_Bone;
+```
+
+```c
+/**
+* Animation set (based on bones)
+*/
+typedef struct
+{
+    CSR_Animation_Bone* m_pAnimation;
+    size_t              m_Count;
+} CSR_AnimationSet_Bone;
+```
 
 Work in progress...
