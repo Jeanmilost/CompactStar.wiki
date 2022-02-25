@@ -211,6 +211,11 @@ typedef struct
 } CSR_Skin_Weights_Group;
 ```
 
+The above structure contains a group of weights, which represents all the weights associated with a mesh, and how they influence the vertices in the target vertex buffer. The `m_pSkinWeights` member is a collection of skin weights, and the `m_Count` member is the item count in the collection.
+
+The third important structures are the `CSR_AnimationKey`, the `CSR_AnimationKeys`, the `CSR_Animation_Bone` and the `CSR_AnimationSet_Bone` ones, as well as the `CSR_EAnimKeyType` enumerator. These structures contain the data required to animate the skeleton.
+
+Take a look to these structures:
 ```c
 /**
 * Animation key type
