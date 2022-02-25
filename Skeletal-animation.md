@@ -230,6 +230,8 @@ typedef enum
 } CSR_EAnimKeyType;
 ```
 
+The above enumerator just enumerates the possible types an animation key may represents.
+
 ```c
 /**
 * Animation key, may be a rotation, a translation, a scale, a matrix, ...
@@ -241,6 +243,8 @@ typedef struct
     size_t m_Count;
 } CSR_AnimationKey;
 ```
+
+The above structure represents an animation key, i.e. the current state of a bone at a given frame. The `m_pValues` member contains the transformation values, and the `m_Count` member contains the value count. The `m_Frame` member contains the frame index.
 
 ```c
 /**
@@ -255,6 +259,8 @@ typedef struct
 } CSR_AnimationKeys;
 ```
 
+The above structure contains a collection of keys, which represent together a transformation. The `m_Type` member contains the transformation type. The `m_pKey` member is a collection of animation keys, and the `m_Count` member is the animation key count in the collection. The `m_ColOverRow` member is a flag indicating the matrix arrangement, in case the keys contain one. If set to 1, the columns take precedence over the rows.
+
 ```c
 /**
 * Animation (based on bones)
@@ -268,6 +274,8 @@ typedef struct
 } CSR_Animation_Bone;
 ```
 
+The above structure represents a complete animation cycle for a bone. The `m_pKeys` member contains a collection of transformations to apply over the time, and the `m_Count` member is the item count in the collection. The `m_pBone` member is the bone on which the animation should be applied, and the `m_pBoneName` member is the bone name, as read from the model file, useful when the bone should be searched in the skeleton.
+
 ```c
 /**
 * Animation set (based on bones)
@@ -278,5 +286,9 @@ typedef struct
     size_t              m_Count;
 } CSR_AnimationSet_Bone;
 ```
+
+The above structure represents a complete skeletal animation. The `m_pAnimation` member contains a collection of animation for each bone, and the `m_Count` member is the item count in the collection.
+
+And this is all for the common structures.
 
 Work in progress...
