@@ -197,6 +197,8 @@ typedef struct
 } CSR_Skin_Weights;
 ```
 
+The above structure represents a weight, and its binding with the skeleton and the vertices to modify in the final vertex buffer. The `m_MeshIndex` member contains the mesh index containing the vertices to modify. The `m_pWeights` member contains a collection of weights values the bone is owning, and the `m_WeightCount` member is the item count contained in the collection. The `m_pIndexTable` member is a collection of indices pointing to the vertices to modify in the target mesh vertex buffer, see the description of the `CSR_Skin_Weight_Index_Table` structure above for further details. The `m_IndexTableCount` contains the item count contained in the `m_pIndexTable` collection. The `m_pBone` member is the bone owning this group of weights, and the `m_pBoneName` member contains the bone name, useful to search it in the skeleton. The `m_Matrix` member contains the bind pose matrix.
+
 ```c
 /**
 * Skin weights group
