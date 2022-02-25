@@ -114,9 +114,9 @@ The model common structures are implemented in the [CSR_Model.c](https://github.
 
 These structures are common to each model formats and may be used as a base to work with them.
 
-The first important structures are the `CSR_Bone` and the `CSR_Skeleton` ones. The `CSR_Skeleton` is a binary tree containing `CSR_Bone` structures as nodes.
+The first important structures are the `CSR_Bone` and the `CSR_Skeleton` ones, which contain all the skeleton data. The `CSR_Skeleton` structure is a binary tree containing several `CSR_Bone` structures as nodes.
 
-Take a look to the `CSR_Bone` structure:
+Take a look to these structures:
 ```c
 /**
 * Bone, it's a local transformation to apply to a mesh and belonging to a skeleton
@@ -147,6 +147,11 @@ typedef struct
 } CSR_Skeleton;
 ```
 
+The `m_pRoot` member contains the root bone of the skeleton, see the `CSR_Bone` structure above for further details. The `m_pId` member contains the skeleton identifier, in case the model contains several skeletons (it may be the case e.g. in the Collada files). The `m_pTarget` member contains the target weights identifier, if the model contains one. The `m_InitialMatrix` member contains the initial matrix to apply to the skeleton, if any.
+
+The second important structures are the `CSR_Bone_Mesh_Binding`, the `CSR_Skin_Weight_Index_Table`, the `CSR_Skin_Weights`, and the `CSR_Skin_Weights_Group` ones. These structures contain the data relative to the weights, and their links to the skeleton and the vertex buffer.
+
+Take a look to these structures:
 ```c
 /**
 * Binding between a bone and a mesh
@@ -158,6 +163,8 @@ typedef struct
 } CSR_Bone_Mesh_Binding;
 ```
 
+This above structure represents a direct link between a mesh and a bone in the skeleton. The `m_pBone` member is a pointer to the bone, while the `m_MeshIndex` member is an index to a mesh in the mesh collection of the model.
+
 ```c
 /**
 * Skin weights index table
@@ -168,6 +175,10 @@ typedef struct
     size_t  m_Count; // indices count
 } CSR_Skin_Weight_Index_Table;
 ```
+
+The above skin weight index table structure contains the indices of the vertices impacted in the target vertex buffer. This structure is required, because generally the vertex buffers provided by the readers in CompactStar are expanded from an indices table in the source model file, which points the vertices in a vertex table. As an index may represent several vertices in the final vertex buffer, but is linked to a weight, this structure is required to keep which vertices in the final vertex buffer are impacted by the weight associated to the vertex index in the source indices table.
+
+The `m_pData` member contains the indices of the vertices impacted by the weight in the target vertex buffer, and the `m_Count` member contains the indices count.
 
 ```c
 /**
