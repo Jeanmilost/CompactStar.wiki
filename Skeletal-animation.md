@@ -647,8 +647,67 @@ int csrBoneAnimGetAnimMatrix(const CSR_AnimationSet_Bone* pAnimSet,
 }
 ```
 
-As you can see, it reads the data from the animation set, and rebuild the matrix to apply instead of the default one in the skeleton. If the time is located between 2 frames, an interpolation is applied on the transformation, except if the keys contain a matrix.
+As you can see, the above function reads the data from the animation set, and rebuild the matrix to apply instead of the default one in the skeleton. If the time is located between 2 frames, an interpolation is applied to the transformation, except if the keys contain a matrix.
 
-Finally, the final matrix is get by applying the following code:
+Finally, the final matrix is calculated by multiplying the above calculated matrix with the bind pose matrix, as in the following code:
+
+```c
+// get the final matrix after bones transform
+csrMat4Multiply(&pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_Matrix,
+                &boneMatrix,
+                &finalMatrix);
+```
+
+## Applying the matrix to the vertices
+
+Once calculated, the transformation matrix should be applied to each vertices influenced by the bone in the target vertex buffer to render. Below is the code I use to achieve that:
+```c
+// apply the bone and its skin weights to each vertices
+for (k = 0; k < pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_IndexTableCount; ++k)
+    for (l = 0; l < pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_pIndexTable[k].m_Count; ++l)
+    {
+        #ifdef _MSC_VER
+            size_t      iX;
+            size_t      iY;
+            size_t      iZ;
+            CSR_Vector3 inputVertex  = {0};
+            CSR_Vector3 outputVertex = {0};
+        #else
+            size_t      iX;
+            size_t      iY;
+            size_t      iZ;
+            CSR_Vector3 inputVertex;
+            CSR_Vector3 outputVertex;
+        #endif
+
+        // get the next vertex to which the next skin weight should be applied
+        iX = pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_pIndexTable[k].m_pData[l];
+        iY = pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_pIndexTable[k].m_pData[l] + 1;
+        iZ = pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_pIndexTable[k].m_pData[l] + 2;
+
+        // get input vertex
+        inputVertex.m_X = pMesh->m_pVB->m_pData[iX];
+        inputVertex.m_Y = pMesh->m_pVB->m_pData[iY];
+        inputVertex.m_Z = pMesh->m_pVB->m_pData[iZ];
+
+        // apply bone transformation to vertex
+        csrMat4Transform(&finalMatrix, &inputVertex, &outputVertex);
+
+        // apply the skin weights and calculate the final output vertex
+        pLocalMesh->m_pVB->m_pData[iX] += (outputVertex.m_X * pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_pWeights[k]);
+        pLocalMesh->m_pVB->m_pData[iY] += (outputVertex.m_Y * pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_pWeights[k]);
+        pLocalMesh->m_pVB->m_pData[iZ] += (outputVertex.m_Z * pCollada->m_pMeshWeights[i].m_pSkinWeights[j].m_pWeights[k]);
+
+        // copy the remaining vertex data
+        if (pMesh->m_pVB->m_Format.m_Stride > 3)
+        {
+            const size_t copyIndex = iZ + 1;
+
+            memcpy(&pLocalMesh->m_pVB->m_pData[copyIndex],
+                   &pMesh->m_pVB->m_pData[copyIndex],
+                    ((size_t)pMesh->m_pVB->m_Format.m_Stride - 3) * sizeof(float));
+        }
+    }
+```
 
 Work in progress...
