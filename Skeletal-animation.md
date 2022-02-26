@@ -293,11 +293,11 @@ And this is all for the common structures.
 
 # How the animation is applied
 
-In this section I'll explain how the skeletal animations is applied in the CompactStar engine.
+In this section I'll explain how the skeletal animations are applied to the vertex buffers, and how the model is rendered in the CompactStar engine.
 
 ## Calculating the final matrix
 
-The CompactStar engine contains several functions useful to calculate the final matrix to apply to a target vertex, in order to calculate the vertex buffer to render.
+The CompactStar engine contains several functions useful to calculate the final matrix to apply to a target vertex, in order to calculate the vertex buffer to render. These functions are commonly located in the [CSR_Model.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.c) and the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) files.
 
 Take a look to the following function:
 ```c
@@ -342,5 +342,313 @@ void csrBoneGetMatrix(const CSR_Bone* pBone, CSR_Matrix4* pInitialMatrix, CSR_Ma
 ```
 
 This function resolves the bone hierarchy and returns the matrix containing the transformation representing the bone and all its parents. It also applies an optional initial matrix, if one is defined.
+
+The `csrBoneGetAnimMatrix` function is similar to the previous one, except that it applies the transformation from the animation set instead of the skeleton default pose:
+```c
+void csrBoneGetAnimMatrix(const CSR_Bone*              pBone,
+                          const CSR_AnimationSet_Bone* pAnimSet,
+                                size_t                 frameIndex,
+                                CSR_Matrix4*           pInitialMatrix,
+                                CSR_Matrix4*           pMatrix)
+{
+    CSR_Matrix4 localMatrix;
+    CSR_Matrix4 animMatrix;
+
+    // no bone?
+    if (!pBone)
+        return;
+
+    // no output matrix to write to?
+    if (!pMatrix)
+        return;
+
+    // set the output matrix as identity
+    csrMat4Identity(pMatrix);
+
+    // iterate through bones
+    while (pBone)
+    {
+        // get the previously stacked matrix as base to calculate the new one
+        localMatrix = *pMatrix;
+
+        // get the animated bone matrix matching with frame. If not found use the identity one
+        if (!csrBoneAnimGetAnimMatrix(pAnimSet, pBone, frameIndex, &animMatrix))
+            animMatrix = pBone->m_Matrix;
+
+        // stack the previously calculated matrix with the current bone one
+        csrMat4Multiply(&localMatrix, &animMatrix, pMatrix);
+
+        // go to parent bone
+        pBone = pBone->m_pParent;
+    }
+
+    // initial matrix provided?
+    if (pInitialMatrix)
+    {
+        // get the previously stacked matrix as base to calculate the new one
+        localMatrix = *pMatrix;
+
+        // stack the previously calculated matrix with the initial one
+        csrMat4Multiply(&localMatrix, pInitialMatrix, pMatrix);
+    }
+}
+```
+
+The `csrBoneAnimGetAnimMatrix` function called internally in the above function is the following:
+```c
+int csrBoneAnimGetAnimMatrix(const CSR_AnimationSet_Bone* pAnimSet,
+                             const CSR_Bone*              pBone,
+                                   size_t                 frame,
+                                   CSR_Matrix4*           pMatrix)
+{
+    size_t i;
+    size_t j;
+    size_t k;
+
+    // no animation set?
+    if (!pAnimSet)
+        return 0;
+
+    // no bone?
+    if (!pBone)
+        return 0;
+
+    // no output matrix?
+    if (!pMatrix)
+        return 0;
+
+    // iterate through animations
+    for (i = 0; i < pAnimSet->m_Count; ++i)
+    {
+        #ifdef _MSC_VER
+            size_t         rotFrame;
+            size_t         nextRotFrame;
+            size_t         posFrame;
+            size_t         nextPosFrame;
+            size_t         scaleFrame;
+            size_t         nextScaleFrame;
+            float          frameDelta;
+            float          frameLength;
+            float          interpolation;
+            CSR_Quaternion rotation        = {0};
+            CSR_Quaternion nextRotation    = {0};
+            CSR_Quaternion finalRotation   = {0};
+            CSR_Vector3    position        = {0};
+            CSR_Vector3    nextPosition    = {0};
+            CSR_Vector3    finalPosition   = {0};
+            CSR_Vector3    scaling         = {0};
+            CSR_Vector3    nextScaling     = {0};
+            CSR_Vector3    finalScaling    = {0};
+            CSR_Matrix4    scaleMatrix     = {0};
+            CSR_Matrix4    rotateMatrix    = {0};
+            CSR_Matrix4    translateMatrix = {0};
+            CSR_Matrix4    buildMatrix     = {0};
+        #else
+            size_t         rotFrame;
+            size_t         nextRotFrame;
+            size_t         posFrame;
+            size_t         nextPosFrame;
+            size_t         scaleFrame;
+            size_t         nextScaleFrame;
+            float          frameDelta;
+            float          frameLength;
+            float          interpolation;
+            CSR_Quaternion rotation;
+            CSR_Quaternion nextRotation;
+            CSR_Quaternion finalRotation;
+            CSR_Vector3    position;
+            CSR_Vector3    nextPosition;
+            CSR_Vector3    finalPosition;
+            CSR_Vector3    scaling;
+            CSR_Vector3    nextScaling;
+            CSR_Vector3    finalScaling;
+            CSR_Matrix4    scaleMatrix;
+            CSR_Matrix4    rotateMatrix;
+            CSR_Matrix4    translateMatrix;
+            CSR_Matrix4    buildMatrix;
+        #endif
+
+        // found the animation matching with the bone for which the matrix should be get?
+        if (pAnimSet->m_pAnimation[i].m_pBone != pBone)
+            continue;
+
+        rotFrame       = 0;
+        nextRotFrame   = 0;
+        posFrame       = 0;
+        nextPosFrame   = 0;
+        scaleFrame     = 0;
+        nextScaleFrame = 0;
+
+        // iterate through animation keys
+        for (j = 0; j < pAnimSet->m_pAnimation[i].m_Count; ++j)
+        {
+            size_t keyIndex = 0;
+
+            // iterate through animation key items
+            for (k = 0; k < pAnimSet->m_pAnimation[i].m_pKeys[j].m_Count; ++k)
+                if (frame >= pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[k].m_Frame)
+                    keyIndex = k;
+                else
+                    break;
+
+            // search for keys type
+            switch (pAnimSet->m_pAnimation[i].m_pKeys[j].m_Type)
+            {
+                case CSR_KT_Rotation:
+                    if (pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_Count != 4)
+                        return 0;
+
+                    // get the rotation quaternion at index
+                    rotation.m_W = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[0];
+                    rotation.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[1];
+                    rotation.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[2];
+                    rotation.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[3];
+                    rotFrame     = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_Frame;
+
+                    // get the next rotation quaternion
+                    if (keyIndex + 1 >= pAnimSet->m_pAnimation[i].m_pKeys[j].m_Count)
+                    {
+                        nextRotation.m_W = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[0];
+                        nextRotation.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[1];
+                        nextRotation.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[2];
+                        nextRotation.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[3];
+                        nextRotFrame     = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_Frame;
+                    }
+                    else
+                    {
+                        nextRotation.m_W = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[0];
+                        nextRotation.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[1];
+                        nextRotation.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[2];
+                        nextRotation.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[3];
+                        nextRotFrame     = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_Frame;
+                    }
+
+                    continue;
+
+                case CSR_KT_Scale:
+                    if (pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_Count != 3)
+                        return 0;
+
+                    // get the scale values at index
+                    scaling.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[0];
+                    scaling.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[1];
+                    scaling.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[2];
+                    scaleFrame  = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_Frame;
+
+                    // get the next rotation quaternion
+                    if (keyIndex + 1 >= pAnimSet->m_pAnimation[i].m_pKeys[j].m_Count)
+                    {
+                        nextScaling.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[0];
+                        nextScaling.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[1];
+                        nextScaling.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[2];
+                        nextScaleFrame  = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_Frame;
+                    }
+                    else
+                    {
+                        nextScaling.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[0];
+                        nextScaling.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[1];
+                        nextScaling.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[2];
+                        nextScaleFrame  = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_Frame;
+                    }
+
+                    continue;
+
+                case CSR_KT_Position:
+                    if (pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_Count != 3)
+                        return 0;
+
+                    // get the position values at index
+                    position.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[0];
+                    position.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[1];
+                    position.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[2];
+                    posFrame     = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_Frame;
+
+                    // get the next rotation quaternion
+                    if (keyIndex + 1 >= pAnimSet->m_pAnimation[i].m_pKeys[j].m_Count)
+                    {
+                        nextPosition.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[0];
+                        nextPosition.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[1];
+                        nextPosition.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_pValues[2];
+                        nextPosFrame     = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[0].m_Frame;
+                    }
+                    else
+                    {
+                        nextPosition.m_X = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[0];
+                        nextPosition.m_Y = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[1];
+                        nextPosition.m_Z = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_pValues[2];
+                        nextPosFrame     = pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex + 1].m_Frame;
+                    }
+
+                    continue;
+
+                case CSR_KT_Matrix:
+                {
+                    if (pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_Count != 16)
+                        return 0;
+
+                    // get the key matrix
+                    for (k = 0; k < 16; ++k)
+                        if (pAnimSet->m_pAnimation[i].m_pKeys[j].m_ColOverRow)
+                            pMatrix->m_Table[k % 4][k / 4] =
+                                    pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[k];
+                        else
+                            pMatrix->m_Table[k / 4][k % 4] =
+                                    pAnimSet->m_pAnimation[i].m_pKeys[j].m_pKey[keyIndex].m_pValues[k];
+
+                    return 1;
+                }
+
+                default:
+                    continue;
+            }
+        }
+
+        // calculate the frame delta, the frame length and the interpolation for the rotation
+        frameDelta    = (float)(frame        - rotFrame);
+        frameLength   = (float)(nextRotFrame - rotFrame);
+        interpolation = frameDelta / frameLength;
+
+        // interpolate the rotation
+        csrQuatSlerp(&rotation, &nextRotation, interpolation, &finalRotation);
+
+        // calculate the frame delta, the frame length and the interpolation for the scaling
+        frameDelta    = (float)(frame          - scaleFrame);
+        frameLength   = (float)(nextScaleFrame - scaleFrame);
+        interpolation = frameDelta / frameLength;
+
+        // interpolate the scaling
+        finalScaling.m_X = scaling.m_X + ((nextScaling.m_X - scaling.m_X) * interpolation);
+        finalScaling.m_Y = scaling.m_Y + ((nextScaling.m_Y - scaling.m_Y) * interpolation);
+        finalScaling.m_Z = scaling.m_Z + ((nextScaling.m_Z - scaling.m_Z) * interpolation);
+
+        // calculate the frame delta, the frame length and the interpolation for the rotation
+        frameDelta    = (float)(frame        - posFrame);
+        frameLength   = (float)(nextPosFrame - posFrame);
+        interpolation = frameDelta / frameLength;
+
+        // interpolate the position
+        finalPosition.m_X = position.m_X + ((nextPosition.m_X - position.m_X) * interpolation);
+        finalPosition.m_Y = position.m_Y + ((nextPosition.m_Y - position.m_Y) * interpolation);
+        finalPosition.m_Z = position.m_Z + ((nextPosition.m_Z - position.m_Z) * interpolation);
+
+        // get the rotation quaternion and the scale and translate vectors
+        csrMat4Scale(&finalScaling, &scaleMatrix);
+        csrQuatToMatrix(&finalRotation, &rotateMatrix);
+        csrMat4Translate(&finalPosition, &translateMatrix);
+
+        // build the final matrix
+        csrMat4Multiply(&scaleMatrix, &rotateMatrix,    &buildMatrix);
+        csrMat4Multiply(&buildMatrix, &translateMatrix, pMatrix);
+
+        return 1;
+    }
+
+    return 0;
+}
+```
+
+As you can see, it reads the data from the animation set, and rebuild the matrix to apply instead of the default one in the skeleton. If the time is located between 2 frames, an interpolation is applied on the transformation, except if the keys contain a matrix.
+
+Finally, the final matrix is get by applying the following code:
 
 Work in progress...
