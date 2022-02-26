@@ -1,1 +1,3 @@
+![Ray polygon collision](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/3DColPolyRay.svg)
+
 Work in progress...
