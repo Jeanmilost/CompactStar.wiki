@@ -291,4 +291,56 @@ The above structure represents a complete skeletal animation. The `m_pAnimation`
 
 And this is all for the common structures.
 
+# How the animation is applied
+
+In this section I'll explain how the skeletal animations is applied in the CompactStar engine.
+
+## Calculating the final matrix
+
+The CompactStar engine contains several functions useful to calculate the final matrix to apply to a target vertex, in order to calculate the vertex buffer to render.
+
+Take a look to the following function:
+```c
+void csrBoneGetMatrix(const CSR_Bone* pBone, CSR_Matrix4* pInitialMatrix, CSR_Matrix4* pMatrix)
+{
+    CSR_Matrix4 localMatrix;
+
+    // no bone?
+    if (!pBone)
+        return;
+
+    // no output matrix to write to?
+    if (!pMatrix)
+        return;
+
+    // set the output matrix as identity
+    csrMat4Identity(pMatrix);
+
+    // iterate through bones
+    while (pBone)
+    {
+        // get the previously stacked matrix as base to calculate the new one
+        localMatrix = *pMatrix;
+
+        // stack the previously calculated matrix with the current bone one
+        csrMat4Multiply(&localMatrix, &pBone->m_Matrix, pMatrix);
+
+        // go to parent bone
+        pBone = pBone->m_pParent;
+    }
+
+    // initial matrix provided?
+    if (pInitialMatrix)
+    {
+        // get the previously stacked matrix as base to calculate the new one
+        localMatrix = *pMatrix;
+
+        // stack the previously calculated matrix with the initial one
+        csrMat4Multiply(&localMatrix, pInitialMatrix, pMatrix);
+    }
+}
+```
+
+This function resolves the bone hierarchy and returns the matrix containing the transformation representing the bone and all its parents. It also applies an optional initial matrix, if one is defined.
+
 Work in progress...
