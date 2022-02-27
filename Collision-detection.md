@@ -10,10 +10,10 @@ The bounding boxes are the simpler and faster way to evaluate a collision. The p
 
 Of course, a such test is not enough to resolve a complex collision detection system, however it's a very important technique, because due to its speed, it is commonly used as a preliminary test to determine if a further and more precise collision detection is required on the involved meshes.
 
-The bounding box collision detection tests are often simple algorithms to apply, so I'll quickly expose below the most common I used in the CompactStar engine.
+The bounding box collision detection tests are often simple algorithms to apply, and there are many mathematical shapes which may be used, so I'll briefly expose below the 3 most commonly used in the 3d engines.
 
 ## Box-box collision
-The box-box collision is simply an extension of the rectangle to rectangle algorithm, but including the 3rd dimension. It consists to calculate if the space of the first box intersects the space of the second.
+The box-box collision is simply an extension of the rectangle to rectangle algorithm in 2d, but including the 3rd dimension. It consists to calculate if the space of the first box intersects the space of the second.
 
 ```c
 return !(pBox1->m_Min.m_X <= pBox2->m_Max.m_X &&
@@ -25,15 +25,11 @@ return !(pBox1->m_Min.m_X <= pBox2->m_Max.m_X &&
 ```
 
 ## Sphere-sphere collision
-The sphere-sphere collision is the simplest algorithm of all. It simply enough to calculate the distance between the 2 sphere centers. If this distance is lower than the sum of the both sphere radius, then the spheres are in collision.
+The sphere-sphere collision is the simplest algorithm of all, just need to calculate the distance between the 2 sphere centers. If this distance is lower than the sum of the both sphere radius, then the spheres are in collision.
 
 ```c
 CSR_Vector3 dist;
 float       length;
-
-// get the figures to check
-const CSR_Sphere* pSphere1 = (CSR_Sphere*)pFirst;
-const CSR_Sphere* pSphere2 = (CSR_Sphere*)pSecond;
 
 // calculate the distance between the both sphere centers
 dist.m_X = fabs(pSphere1->m_Center.m_X - pSphere2->m_Center.m_X);
@@ -47,6 +43,9 @@ csrVec3Length(&dist, &length);
 // the sum of the both sphere radius
 return (length <= (pSphere1->m_Radius + pSphere2->m_Radius));
 ```
+
+## Capsule-capsule collision
+Work in progress...
 
 # Polygon intersection
 ![Ray polygon collision](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/3DColPolyRay.svg)
