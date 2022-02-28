@@ -79,11 +79,11 @@ float        penetrationDepth;
 
 // perfect collision (rare, but may happen)
 if ((pCapsule1->m_Top.m_X    == pCapsule2->m_Top.m_X    &&
-    pCapsule1->m_Top.m_Y    == pCapsule2->m_Top.m_Y    &&
-    pCapsule1->m_Top.m_Z    == pCapsule2->m_Top.m_Z)   ||
-   (pCapsule1->m_Bottom.m_X == pCapsule2->m_Bottom.m_X &&
-    pCapsule1->m_Bottom.m_Y == pCapsule2->m_Bottom.m_Y &&
-    pCapsule1->m_Bottom.m_Z == pCapsule2->m_Bottom.m_Z))
+     pCapsule1->m_Top.m_Y    == pCapsule2->m_Top.m_Y    &&
+     pCapsule1->m_Top.m_Z    == pCapsule2->m_Top.m_Z)   ||
+    (pCapsule1->m_Bottom.m_X == pCapsule2->m_Bottom.m_X &&
+     pCapsule1->m_Bottom.m_Y == pCapsule2->m_Bottom.m_Y &&
+     pCapsule1->m_Bottom.m_Z == pCapsule2->m_Bottom.m_Z))
     return 1;
 
 // this capsule
