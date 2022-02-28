@@ -45,7 +45,105 @@ return (length <= (pSphere1->m_Radius + pSphere2->m_Radius));
 ```
 
 ## Capsule-capsule collision
-Work in progress...
+This shape is a little particular, because capsules are often used to simulate a body, e.g. in a game with a first person view, and not just to determine if a more complex collision test should be performed.
+
+Contrary to the previous one, this test is one of the more complex to perform, because a capsule is composed by several simpler shapes, i.e 2 spheres and a cylinder. For that reason several scenarios may happen and should be considered.
+
+The [following article](https://wickedengine.net/2020/04/26/capsule-collision-detection/) explains in details how a capsule collision detection works and how to implement it.
+
+Anyway, below is the code I use:
+```c
+CSR_Vector3  firstLineDir;
+CSR_Vector3  firstLineEndOffset;
+CSR_Vector3  firstTop;
+CSR_Vector3  firstBottom;
+CSR_Vector3  secondLineDir;
+CSR_Vector3  secondLineEndOffset;
+CSR_Vector3  secondTop;
+CSR_Vector3  secondBottom;
+CSR_Vector3  v0;
+CSR_Vector3  v1;
+CSR_Vector3  v2;
+CSR_Vector3  v3;
+CSR_Vector3  bestCandidate;
+CSR_Vector3  secondBestCandidate;
+CSR_Vector3  penetrationNormal;
+CSR_Segment3 line;
+CSR_Segment3 secondLine;
+float        d0;
+float        d1;
+float        d2;
+float        d3;
+float        len;
+float        penetrationDepth;
+
+// perfect collision (rare, but may happen)
+if ((pCapsule1->m_Top.m_X    == pCapsule2->m_Top.m_X    &&
+    pCapsule1->m_Top.m_Y    == pCapsule2->m_Top.m_Y    &&
+    pCapsule1->m_Top.m_Z    == pCapsule2->m_Top.m_Z)   ||
+   (pCapsule1->m_Bottom.m_X == pCapsule2->m_Bottom.m_X &&
+    pCapsule1->m_Bottom.m_Y == pCapsule2->m_Bottom.m_Y &&
+    pCapsule1->m_Bottom.m_Z == pCapsule2->m_Bottom.m_Z))
+    return 1;
+
+// this capsule
+csrVec3Sub      (&pCapsule1->m_Top,    &pCapsule1->m_Bottom, &firstLineDir);
+csrVec3Normalize(&firstLineDir,        &firstLineDir);
+csrVec3MulVal   (&firstLineDir,         pCapsule1->m_Radius, &firstLineEndOffset);
+csrVec3Sub      (&pCapsule1->m_Top,    &firstLineEndOffset,  &firstTop);
+csrVec3Add      (&pCapsule1->m_Bottom, &firstLineEndOffset,  &firstBottom);
+
+// second capsule
+csrVec3Sub      (&pCapsule2->m_Top,    &pCapsule2->m_Bottom, &secondLineDir);
+csrVec3Normalize(&secondLineDir,       &secondLineDir);
+csrVec3MulVal   (&secondLineDir,        pCapsule2->m_Radius, &secondLineEndOffset);
+csrVec3Sub      (&pCapsule2->m_Top,    &secondLineEndOffset, &secondTop);
+csrVec3Add      (&pCapsule2->m_Bottom, &secondLineEndOffset, &secondBottom);
+
+// vectors between line endpoints
+csrVec3Sub(&secondBottom, &firstBottom, &v0);
+csrVec3Sub(&secondTop,    &firstBottom, &v1);
+csrVec3Sub(&secondBottom, &firstTop,    &v2);
+csrVec3Sub(&secondTop,    &firstTop,    &v3);
+
+// squared distances
+csrVec3Dot(&v0, &v0, &d0);
+csrVec3Dot(&v1, &v1, &d1);
+csrVec3Dot(&v2, &v2, &d2);
+csrVec3Dot(&v3, &v3, &d3);
+
+// select best candidate for endpoint on first capsule
+if (d2 < d0 || d2 < d1 || d3 < d0 || d3 < d1)
+    bestCandidate = firstTop;
+else
+    bestCandidate = firstBottom;
+
+line.m_Start       = firstBottom;
+line.m_End         = firstTop;
+secondLine.m_Start = secondBottom;
+secondLine.m_End   = secondTop;
+
+// select best candidate for point on second capsule line segment nearest to best potential endpoint on first capsule
+csrSeg3ClosestPoint(&secondLine, &bestCandidate, &secondBestCandidate);
+
+// do the same for first capsule segment
+csrSeg3ClosestPoint(&line, &secondBestCandidate, &bestCandidate);
+
+// calculate penetration normal and length
+csrVec3Sub   (&bestCandidate,     &secondBestCandidate, &penetrationNormal);
+csrVec3Length(&penetrationNormal, &len);
+
+if (len == 0.0f)
+    return 0;
+
+// normalize
+csrVec3DivVal(&penetrationNormal, len, &penetrationNormal);
+
+// calculate the penetration depth
+penetrationDepth = (pCapsule1->m_Radius + pCapsule2->m_Radius) - len;
+
+return (penetrationDepth > 0.0f);
+```
 
 # Polygon intersection
 ![Ray polygon collision](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/3DColPolyRay.svg)
