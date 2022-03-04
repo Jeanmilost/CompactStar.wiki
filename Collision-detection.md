@@ -191,4 +191,6 @@ void csrPlaneFromPoints(const CSR_Vector3* pV1,
 }
 ```
 
+## Get the point where the ray crosses the plane
+
 Work in progress...
