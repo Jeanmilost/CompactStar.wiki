@@ -191,6 +191,45 @@ void csrPlaneFromPoints(const CSR_Vector3* pV1,
 }
 ```
 
-## Get the point where the ray crosses the plane
+## Get the point where the ray intersects the plane
+The second step is to find the point where the ray intersects the plane. This may be achieved in the following manner:
+```c
+CSR_Vector3 n;
+float       dot;
+float       nDot;
+float       temp;
+
+// get the figures to check
+const CSR_Ray3*  pRay   = (CSR_Ray3*)pFirst;
+const CSR_Plane* pPlane = (CSR_Plane*)pSecond;
+
+// get the normal of the plane
+n.m_X = pPlane->m_A;
+n.m_Y = pPlane->m_B;
+n.m_Z = pPlane->m_C;
+
+// calculate the angle between the line and the normal to the plane
+csrVec3Dot(&n, &pRay->m_Dir, &dot);
+
+// if normal to the plane is perpendicular to the line, then the line is either parallel
+// to the plane and there are no solutions or the line is on the plane in which case
+// there are an infinite number of solutions
+if (!dot)
+    return 0;
+
+csrVec3Dot(&n, &pRay->m_Pos, &nDot);
+
+temp = ((pPlane->m_D + nDot) / dot);
+
+// calculate the intersection point
+if (pR1)
+{
+    pR1->m_X = (pRay->m_Pos.m_X - (temp * pRay->m_Dir.m_X));
+    pR1->m_Y = (pRay->m_Pos.m_Y - (temp * pRay->m_Dir.m_Y));
+    pR1->m_Z = (pRay->m_Pos.m_Z - (temp * pRay->m_Dir.m_Z));
+}
+
+return 1;
+```
 
 Work in progress...
