@@ -152,4 +152,43 @@ Contrary to the majority of bounding box collisions, this technique is more an a
 
 ![Ray polygon collision](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/3DColPolyRay.svg)
 
+## Get the polygon plane
+The first step to detect if a ray intersects a polygon is to build the polygon plane from its vertices. This may be achieved in the following manner:
+```c
+void csrPlaneFromPointNormal(const CSR_Vector3* pP, const CSR_Vector3* pN, CSR_Plane* pR)
+{
+    float d;
+
+    // the a, b, and c components are only the normal of the plane
+    pR->m_A = pN->m_X;
+    pR->m_B = pN->m_Y;
+    pR->m_C = pN->m_Z;
+
+    // calculate plane d component using the aX + bY + cZ + d = 0 formula
+    csrVec3Dot(pN, pP, &d);
+    pR->m_D = -d;
+}
+
+void csrPlaneFromPoints(const CSR_Vector3* pV1,
+                        const CSR_Vector3* pV2,
+                        const CSR_Vector3* pV3,
+                              CSR_Plane*   pR)
+{
+    CSR_Vector3 e1;
+    CSR_Vector3 e2;
+    CSR_Vector3 normal;
+
+    // calculate edge vectors
+    csrVec3Sub(pV2, pV1, &e1);
+    csrVec3Sub(pV3, pV1, &e2);
+
+    // calculate the normal of the plane
+    csrVec3Cross(&e1, &e2, &normal);
+    csrVec3Normalize(&normal, &normal);
+
+    // calculate and return the plane
+    csrPlaneFromPointNormal(pV1, &normal, pR);
+}
+```
+
 Work in progress...
