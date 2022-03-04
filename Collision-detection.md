@@ -145,7 +145,11 @@ penetrationDepth = (pCapsule1->m_Radius + pCapsule2->m_Radius) - len;
 return (penetrationDepth > 0.0f);
 ```
 
-# Polygon intersection
+# Polygon-ray intersection
+The polygon-ray intersection is, form my point of view, one of the most useful collision detection technique. I use it for example to detect if the mouse hovers an object in the 3d world, or to follow the contours of the ground. But it may be also used in several situations, e.g. to detect where exactly a bullet hits a model, ...
+
+Contrary to the majority of bounding box collisions, this technique is more an algorithm than a formula, it involves indeed several steps to get the final result, as you can see on the below animation:
+
 ![Ray polygon collision](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/3DColPolyRay.svg)
 
 Work in progress...
