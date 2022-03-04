@@ -3,7 +3,7 @@ In a 3d engine, the collision detection techniques are a very broad subject, whi
 
 As CompactStar is a tiny engine, I experienced some that were useful to me, but by far not all of them. 
 
-However I'll expose below the common techniques I know and I implemented in the CompactStar source code.
+However I'll expose below the common techniques I know and I implemented in the CompactStar source code, which may be found in huge majority in the `csrIntersect3()` function, located in the [CSR_Geometry.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Geometry.c) and [CSR_Geometry.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Geometry.h) files.
 
 # Bounding boxes
 The bounding boxes are the simpler and faster way to evaluate a collision. The principle consists in enclosing a complex mesh in a mathematical shape, which encompasses approximately, but as much as possible, the shape of the mesh. The closer the shape is to the mesh, the more precise the detection will be.
