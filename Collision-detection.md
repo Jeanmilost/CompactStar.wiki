@@ -232,4 +232,84 @@ if (pR1)
 return 1;
 ```
 
+## Determine if the point is inside the polygon
+Once the intersection point between the ray and the plane composed by the 3 vertices of the polygon was found, the only remaining step is to determine if this point is inside or outside the polygon.
+
+To achieve that, we need to calculate the segment between the point and each polygon vertices, then to calculate the angle between each of these segments, and sum them.
+
+If the sum is equals to 2 * π, then the angle is inside the polygon, in this case the ray hits the polygon, otherwise it is outside, in this case the ray misses the polygon.
+
+```c
+int csrInsidePolygon3(const CSR_Vector3* pP, const CSR_Polygon3* pPo)
+{
+    CSR_Vector3 nPToV1;
+    CSR_Vector3 nPToV2;
+    CSR_Vector3 nPToV3;
+    float       a1;
+    float       a2;
+    float       a3;
+    float       angleResult;
+
+    /*
+    * check if the point p is inside the polygon in the following manner:
+    *
+    *                  V1                         V1
+    *                  /\                         /\
+    *                 /  \                       /  \
+    *                / *p \                  *P /    \
+    *               /      \                   /      \
+    *            V2 -------- V3             V2 -------- V3
+    *
+    * calculate the vectors between the point p and each polygon vertex, then calculate the angle
+    * formed by each of these vectors. If the sum of the angles is equal to a complete circle, i.e.
+    * 2 * PI in radians, then the point p is inside the polygon limits, otherwise the point is
+    * outside. It is assumed that the point to check belongs to the polygon's plane
+    */
+    csrVec3Sub(&pPo->m_Vertex[0], pP, &nPToV1);
+    csrVec3Sub(&pPo->m_Vertex[1], pP, &nPToV2);
+    csrVec3Sub(&pPo->m_Vertex[2], pP, &nPToV3);
+    csrVec3Normalize(&nPToV1, &nPToV1);
+    csrVec3Normalize(&nPToV2, &nPToV2);
+    csrVec3Normalize(&nPToV3, &nPToV3);
+
+    // calculate the angles using the scalar product of each vectors with the following formulas:
+    // A1 = NPToV1.x * NPToV2.x + NPToV1.y * NPToV2.y + NPToV1.z * NPToV2.z
+    // A2 = NPToV2.x * NPToV3.x + NPToV2.y * NPToV3.y + NPToV2.z * NPToV3.z
+    // A3 = NPToV3.x * NPToV1.x + NPToV3.y * NPToV1.y + NPToV3.z * NPToV1.z
+    csrVec3Dot(&nPToV1, &nPToV2, &a1);
+    csrVec3Dot(&nPToV2, &nPToV3, &a2);
+    csrVec3Dot(&nPToV3, &nPToV1, &a3);
+
+    // limit a1 to avoid rounding errors
+    if (a1 > 1.0f)
+        a1 = 1.0f;
+    else
+    if (a1 < -1.0f)
+        a1 = -1.0f;
+
+    // limit a2 to avoid rounding errors
+    if (a2 > 1.0f)
+        a2 = 1.0f;
+    else
+    if (a2 < -1.0f)
+        a2 = -1.0f;
+
+    // limit a3 to avoid rounding errors
+    if (a3 > 1.0f)
+        a3 = 1.0f;
+    else
+    if (a3 < -1.0f)
+        a3 = -1.0f;
+
+    // calculate the sum of all angles
+    angleResult = acos(a1) + acos(a2) + acos(a3);
+
+    // if sum is equal or higher to 6.28 radians then point P is inside polygon
+    if (angleResult >= 6.28f)
+        return 1;
+
+    return 0;
+}
+```
+
 Work in progress...
