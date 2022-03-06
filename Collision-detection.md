@@ -317,4 +317,21 @@ An aligned-axis bounding box tree (often summarized in AABB tree), is a techniqu
 
 Depending on which box is in collision, it's thus easy to find which polygons are potentially in collision, and to test them further with a more complex algorithm.
 
+In CompactStar a such algorithm is implemented in the [CSR_Collision.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collision.c) and [CSR_Collision.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collision.h) files.
+
+Here is the AABB tree node:
+```c
+/**
+* Aligned-axis bounding box tree node
+*/
+typedef struct CSR_tagAABBNode
+{
+    struct CSR_tagAABBNode*          m_pParent;
+    struct CSR_tagAABBNode*          m_pLeft;
+    struct CSR_tagAABBNode*          m_pRight;
+           CSR_Box*                  m_pBox;
+           CSR_IndexedPolygonBuffer* m_pPolygonBuffer;
+} CSR_AABBNode;
+```
+
 Work in progress...
