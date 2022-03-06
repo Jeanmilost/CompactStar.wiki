@@ -312,4 +312,9 @@ int csrInsidePolygon3(const CSR_Vector3* pP, const CSR_Polygon3* pPo)
 }
 ```
 
+# Aligned-axis bounding box trees
+An aligned-axis bounding box tree (often summarized in AABB tree), is a technique allowing to simplify a complex collision system, like a mesh, by dividing it in smaller group of polygons, bounded by a collision box aligned on the x, y and z axis.
+
+Depending on which box is in collision, it's thus easy to find which polygons are potentially in collision, and to test them further with a more complex algorithm.
+
 Work in progress...
