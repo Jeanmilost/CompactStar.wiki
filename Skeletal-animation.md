@@ -46,7 +46,7 @@ Here is a [document](https://digitalrune.github.io/DigitalRune-Documentation/htm
 # How the skeletal animations are implemented in CompactStar
 The CompactStar Engine contains a very basic reader for the DirectX (.x) and the Collada (.dae) model formats. I'll not describe in details how these formats are built, but their source code are contained in the [CSR_X.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.c) and the [CSR_X.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.h) files for the DirectX format, and the [CSR_Collada.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.c) and [CSR_Collada.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.h) for the Collada format. As for the Quake model format, these readers populate a data structure which may be interpreted and rendered by the engine.
 
-NOTE since v1.08 the Inter-Quake Model (.iqm) format is also supported. Its source code is contained in the [CSR_Iqm.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Iqm.c) and the [CSR_Iqm.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Iqm.h) files.
+**NOTE** since v1.08 the Inter-Quake Model (.iqm) format is also supported. Its source code is contained in the [CSR_Iqm.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Iqm.c) and the [CSR_Iqm.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Iqm.h) files.
 
 These data structures also contain some common structures, which are implemented in the [CSR_Model.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.c) and the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) files.
 
