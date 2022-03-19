@@ -682,4 +682,6 @@ int csrAABBTreeResolve(const CSR_Ray3*           pRay,
 
 This function will test which box the ray hits. It will repeat the test until find a leaf, in other words the smallest possible region hit by the ray. If several boxes are hit, their polygons will be added to the result. The function will returns a polygon list to test, which contains the polygons with which a collision with the ray is possible. The other polygons composing the mesh may be discarded.
 
+# Sliding against walls
+
 Work in progress...
