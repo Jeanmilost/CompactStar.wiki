@@ -9,6 +9,7 @@ Today a huge number of popular model files, proprietary or open-source, embed da
 - The [Collada](http://www.opencollada.org/) (.dae) format
 - The [DirectX](https://www.microsoft.com/en-us/download/details.aspx?id=6812) (.x) format
 - The [Quake 4](http://tfc.duke.free.fr/coding/md5-specs-en.html) (.md5) format
+- The [Inter-Quake Model](https://github.com/lsalzman/iqm) (.iqm) format
 
 Many of these file formats provide their own SDK. However the CompactStar engine contains a standalone (but very basic and incomplete) reader for the DirectX and Collada file formats. The reason was because I needed to remain as independent as possible from third-party SDKs (because the CompactStar Engine may be used in very small embedded compilers like the [Mobile C Compiler](https://apps.apple.com/us/app/mobile-c-c-c-compiler/id1090924591)), and because I was interested to learn how these animation systems were working.
 
@@ -43,7 +44,9 @@ The weights are also commonly associated with a special matrix called the bind p
 Here is a [document](https://digitalrune.github.io/DigitalRune-Documentation/html/47e63a0f-e347-43fa-802e-bff707e804b6.htm) describing the concepts associated to the skeletal animation, and their descriptions. Also this other [document](https://veeenu.github.io/blog/implementing-skeletal-animation/) describes in details the basis to implement a skeletal animation.
 
 # How the skeletal animations are implemented in CompactStar
-The CompactStar Engine contains a very basic reader for the DirectX (.x) and the Collada (.dae) model formats. I'll not describe in details how these formats are built, but their source code is contained in the [CSR_X.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.c) and the [CSR_X.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.h) files for the DirectX format, and the [CSR_Collada.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.c) and [CSR_Collada.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.h) for the Collada format. As for the Quake model format, these readers populate a data structure which may be interpreted and rendered by the engine.
+The CompactStar Engine contains a very basic reader for the DirectX (.x) and the Collada (.dae) model formats. I'll not describe in details how these formats are built, but their source code are contained in the [CSR_X.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.c) and the [CSR_X.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_X.h) files for the DirectX format, and the [CSR_Collada.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.c) and [CSR_Collada.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collada.h) for the Collada format. As for the Quake model format, these readers populate a data structure which may be interpreted and rendered by the engine.
+
+NOTE since v1.08 the Inter-Quake Model (.iqm) format is also supported. Its source code is contained in the [CSR_Iqm.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Iqm.c) and the [CSR_Iqm.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Iqm.h) files.
 
 These data structures also contain some common structures, which are implemented in the [CSR_Model.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.c) and the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) files.
 
