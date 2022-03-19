@@ -112,6 +112,37 @@ The `m_pAnimationSet` member contains a collection of matrices to apply to the b
 
 And finally, the `m_MeshOnly` and `m_PoseOnly` indicate whether the reader should read only the geometry or the default pose, including the skeleton, but without the animations.
 
+## The Inter-Quake model
+Take a look to the `CSR_IQM` structure:
+```c
+/**
+* Inter-Quake Model (.iqm)
+*@note Each mesh is connected to its own weights count and skeleton, sorted in the same order in each list
+*/
+typedef struct
+{
+    CSR_Mesh*               m_pMesh;               // meshes composing the model
+    size_t                  m_MeshCount;           // mesh item count
+    CSR_Skin_Weights_Group* m_pMeshWeights;        // mesh skin weights, in the same order as meshes
+    size_t                  m_MeshWeightsCount;    // mesh skin weights item count
+    CSR_Bone_Mesh_Binding*  m_pMeshToBoneDict;     // mesh to bone dictionary
+    size_t                  m_MeshToBoneDictCount; // mesh to bone dictionary item count
+    CSR_Bone*               m_pSkeleton;           // model skeleton
+    CSR_AnimationSet_Bone*  m_pAnimationSet;       // set of animations to apply to bones
+    size_t                  m_AnimationSetCount;   // animation set count
+    int                     m_MeshOnly;            // if activated, only the mesh will be drawn. All other data will be ignored
+    int                     m_PoseOnly;            // if activated, the model will take the default pose but will not be animated
+} CSR_IQM;
+```
+
+The `m_pMesh` member contains a collection of geometries, which represent the model in its default position, and the associated `m_MeshCount` contains the number of items in the collection. The `m_pMeshWeights` member is the collection of weights associated to each mesh in the `m_pMesh` member, and the associated `m_MeshWeightsCount` contains the number of items in the collection, which should be equal to the `m_MeshCount` member. The `m_pMeshToBoneDict` member is a collection containing a dictionary of binding between a mesh and its associated bones, and the associated `m_MeshToBoneDictCount` contains the number of items in the collection.
+
+The `m_pSkeleton` member is a binary tree containing the skeleton itself. Each node in the tree is a bone.
+
+The `m_pAnimationSet` member contains a collection of matrices to apply to the bones in order to animate them, associated with time keys, and the associated `m_AnimationSetCount` contains the number of items in the collection.
+
+And finally, the `m_MeshOnly` and `m_PoseOnly` indicate whether the reader should read only the geometry or the default pose, including the skeleton, but without the animations.
+
 ## The common structures
 The model common structures are implemented in the [CSR_Model.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.c) and the [CSR_Model.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Model.h) files.
 
