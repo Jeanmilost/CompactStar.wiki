@@ -688,4 +688,8 @@ There are many ways to react to a collision, but one of the mos common (especial
 
 In a commercial game engine, the sliding may be a very complex task to perform, but a such effect may be not so complex to reach if simple objects like a sphere and a plane are used. It's this approach wich is retained when a sliding should be implemented with the CompactStar engine.
 
+Consider the following situation:
+
+![Player hits a wall](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_1.svg)
+
 Work in progress...
