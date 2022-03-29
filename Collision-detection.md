@@ -692,4 +692,6 @@ Consider the following situation:
 
 ![Player hits a wall](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_1.svg)
 
+On the above image, a sphere collider hits a wall after the player has moved forward.
+
 Work in progress...
