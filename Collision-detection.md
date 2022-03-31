@@ -698,11 +698,11 @@ From there, a ray starting from the center of the bounding sphere (which should 
 
 ![Calculate ray](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_1.svg)
 
-From this ray, two points may be calculated. The first is located where the ray crosses the plane, and the second is located where the ray crosses the edge of the sphere.
+The point where the ray crosses the plane may be calculated.
 
-![Calculate points](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_2.svg)
+![Calculate where ray crosses the plane](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_2.svg)
 
-The length of the line segment delimited by the 2 points may then be calculated. From the current position, a new position can be calculated by inverting the direction of the center-to-plane ray, and by moving the current position along this inverted ray of the length previously calculated.
+A new position can be calculated by finding the point along the inverted center-to-plane ray located at the distance equals to the bounding sphere radius, from the calculated point on the plane.
 
 ![Move to new pos](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_3.svg)
 
