@@ -690,7 +690,7 @@ In a commercial game engine, the sliding may be a very complex task to perform, 
 
 Consider the following situation:
 
-![Player hits a wall](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_1.svg)
+![Player hits a wall](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide.svg)
 
 On the above image, a sphere collider hits a wall after the player has moved forward. The current position is known, as well as the bounding sphere and the wall plane.
 
