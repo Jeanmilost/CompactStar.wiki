@@ -6,4 +6,4 @@ I decided to create this wiki to speak about several techniques, commonly used i
 
 - [Animations](https://github.com/Jeanmilost/CompactStar/wiki/Animations)
 - [Collision detection](https://github.com/Jeanmilost/CompactStar/wiki/Collision-detection)
-- Rasterization
+- [Rasterization](https://github.com/Jeanmilost/CompactStar/wiki/Rasterization)
