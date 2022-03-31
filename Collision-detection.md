@@ -706,7 +706,7 @@ Finally, the new position can be calculated by finding the point along the inver
 
 ![Move to new pos](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_3.svg)
 
-Below is an implementation of this algorithm:
+Below is the implementation of this algorithm, available in the [CSR_Collision.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collision.c) and [CSR_Collision.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Collision.h) files.
 ```c
 void csrSlidingPoint(const CSR_Plane*   pSlidingPlane,
                      const CSR_Vector3* pPosition,
