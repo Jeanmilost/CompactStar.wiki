@@ -684,7 +684,7 @@ This function will test which box the ray hits. It will repeat the test until fi
 
 # Sliding against walls
 
-There are many ways to react to a collision, but one of the mos common (especially for games like FPS) is to calculate a new position for the model which would give the impression that the model slides against the obstacle it collides.
+There are many ways to react to a collision, but one of the most common (especially for games like FPS) is to calculate a new position for the model which would give the impression that the model slides against the obstacle it collides.
 
 In a commercial game engine, the sliding may be a very complex task to perform, but a such effect may be not so complex to reach if simple objects like a sphere and a plane are used. It's this approach wich is retained when a sliding should be implemented with the CompactStar engine.
 
