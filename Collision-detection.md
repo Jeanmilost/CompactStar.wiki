@@ -702,7 +702,7 @@ The point where the ray crosses the plane may be calculated.
 
 ![Calculate where ray crosses the plane](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_2.svg)
 
-A new position can be calculated by finding the point along the inverted center-to-plane ray located at the distance equals to the bounding sphere radius, from the calculated point on the plane.
+Finally, the new position can be calculated by finding the point along the inverted center-to-plane ray located at the distance equals to the bounding sphere radius, from the calculated point on the plane.
 
 ![Move to new pos](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_3.svg)
 
