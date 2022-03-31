@@ -692,6 +692,78 @@ Consider the following situation:
 
 ![Player hits a wall](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_1.svg)
 
-On the above image, a sphere collider hits a wall after the player has moved forward.
+On the above image, a sphere collider hits a wall after the player has moved forward. The current position is known, as well as the bounding sphere and the wall plane. From there, a ray starting from the center of the bounding sphere (which should match with the current position), and oriented in the direction of the wall plane, may be calculated.
 
-Work in progress...
+From this ray, two points may be calculated. The first is located where the ray crosses the plane, and the second is located where the ray crosses the edge of the sphere.
+
+![Calculate points](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_2.svg)
+
+The length of the line segment delimited by the 2 points may then be calculated. From the current position, a new position can be calculated by inverting the direction of the center-to-plane ray, and by moving the current position along this inverted ray of the length previously calculated.
+
+![Move to new pos](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_3.svg)
+
+Below is an implementation of this algorithm:
+```c
+void csrSlidingPoint(const CSR_Plane*   pSlidingPlane,
+                     const CSR_Vector3* pPosition,
+                           float        radius,
+                           CSR_Vector3* pR)
+{
+    float        distanceToPlane;
+    CSR_Plane    plane;
+    CSR_Vector3  planeRatio;
+    CSR_Vector3  pointBeyondPlane;
+    CSR_Vector3  pointOnPlane;
+    CSR_Segment3 segment;
+    CSR_Figure3  segmentFigure;
+    CSR_Figure3  planeFigure;
+
+    plane = *pSlidingPlane;
+
+    // calculate the distance between the center of the sphere and the plane
+    csrPlaneDistanceTo(pPosition, &plane, &distanceToPlane);
+
+    // check if value is negative
+    if (distanceToPlane < 0.0f)
+    {
+        // invert the plane
+        plane.m_A = -plane.m_A;
+        plane.m_B = -plane.m_B;
+        plane.m_C = -plane.m_C;
+        plane.m_D = -plane.m_D;
+    }
+
+    // calculate the direction of the line segment position - plane
+    planeRatio.m_X = radius * plane.m_A;
+    planeRatio.m_Y = radius * plane.m_B;
+    planeRatio.m_Z = radius * plane.m_C;
+
+    // calculate who the line segment perpendicular to the plane, from the center
+    // of the sphere, cross the collision sphere. Normally this point is beyond
+    // the plane
+    pointBeyondPlane.m_X = pPosition->m_X - planeRatio.m_X;
+    pointBeyondPlane.m_Y = pPosition->m_Y - planeRatio.m_Y;
+    pointBeyondPlane.m_Z = pPosition->m_Z - planeRatio.m_Z;
+
+    // configure the line segment to test
+    segment.m_Start = *pPosition;
+    segment.m_End   =  pointBeyondPlane;
+
+    // build a figure containing the line segment
+    segmentFigure.m_Type    =  CSR_F3_Segment;
+    segmentFigure.m_pFigure = &segment;
+
+    // build a figure containing the plane
+    planeFigure.m_Type    = CSR_F3_Plane;
+    planeFigure.m_pFigure = pSlidingPlane;
+
+    // calculate the point where the segment "center of the sphere - point beyond
+    // the plane" cross the collision plane
+    csrIntersect3(&segmentFigure, &planeFigure, &pointOnPlane, 0, 0);
+
+    // from point calculated above, add the sphere radius and return the value
+    pR->m_X = pointOnPlane.m_X + planeRatio.m_X;
+    pR->m_Y = pointOnPlane.m_Y + planeRatio.m_Y;
+    pR->m_Z = pointOnPlane.m_Z + planeRatio.m_Z;
+}
+```
