@@ -694,7 +694,7 @@ Consider the following situation:
 
 On the above image, a sphere collider hits a wall after the player has moved forward. The current position is known, as well as the bounding sphere and the wall plane.
 
-From there, a ray starting from the center of the bounding sphere (which should match with the current position), and oriented in the direction of the wall plane, may be calculated.
+From there, a ray starting from the center of the bounding sphere (which should match with the current position), and oriented in the direction of the wall, may be calculated.
 
 ![Calculate ray](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/slide_1.svg)
 
