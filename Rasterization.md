@@ -312,5 +312,5 @@ In the above code, the following tasks are performed:
 
 ## The Shader functions
 The software rasterizer provides 2 Shaders in the form of 2 callback functions:
-- The vertex Shader is called from the `csrRasterGetPolygon()` function, while the rasterization stage
-- The fragment Shader is called from the `csrRasterDrawPolygon()` function, while the drawing stage
+- The **vertex Shader** is called from the `csrRasterGetPolygon()` function, while the rasterization stage
+- The **fragment Shader** is called from the `csrRasterDrawPolygon()` function, while the drawing stage
