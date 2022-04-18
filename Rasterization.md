@@ -63,7 +63,7 @@ void csrRasterRasterizeVertex(const CSR_Vector3* pInVertex,
 ## The visibility test
 Once rasterized, the polygon visibility is tested. 2 tests are performed:
 - The vertex culling, to determine if the polygon should be rejected due to its orientation
-- The bounding, to determine if the polygon is out of the raster space
+- The bounding test, to determine if the polygon is out of the raster space
 
 ### The vertex culling
 This test is performed in the `csrRasterDrawPolygon()` function. The main idea is to calculate the dot product between the camera direction and the polygon normal. Depending on the resulting angle and the type of culling to apply, the polygon will be kept or rejected. The code performing this task is the following:
