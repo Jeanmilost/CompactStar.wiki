@@ -1,4 +1,4 @@
-# Software rasterizer
+# The software rasterizer
 The CompactStar engine contains a little and very basic software rasterizer, mainly based on the excellent [Rasterization: a pratical Implementation](https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation) article, published on the [scratchapixel](https://www.scratchapixel.com/) website.
 
 I also based my work on the [tinyrenderer](https://github.com/ssloy/tinyrenderer) project provided by [ssltoy](https://github.com/ssloy).
