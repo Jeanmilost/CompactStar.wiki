@@ -13,7 +13,7 @@ The software rasterizer provided in CompactStar is able to render a small 3D mod
 ## The start point
 The rasterizer task starts when the `csrRasterDraw()` function is called. This function will iterate through all the polygons contained in the model (the so called "outer loop" in the above mentioned documentation), and will apply the rasterization on each polygon (the so called "inner loop").
 
-## The rasterization
+## The transformation to the raster space
 The next step consists of transforming the polygon vertices in the raster space, which is a 2D image. This task is performed in the below function:
 
 ```c
