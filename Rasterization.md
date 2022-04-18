@@ -1,3 +1,8 @@
+# The rasterization classes
+The CompactStar engine implements 2 graphics API, which are OpenGL and Metal. A small prototype of software renderer is also brovided, see below.
+
+Work in progress...
+
 # The software rasterizer
 The CompactStar engine contains a little and very basic software rasterizer, mainly based on the excellent [Rasterization: a pratical Implementation](https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation) article, published on the [scratchapixel](https://www.scratchapixel.com/) website.
 
@@ -8,7 +13,7 @@ As the above articles will describe the rasterization process infinitely better 
 First of all, you will find the software raster code in the [CSR_SoftwareRaster.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_SoftwareRaster.c) and [CSR_SoftwareRaster.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_SoftwareRaster.h) files.
 
 ## Basic overview
-The software rasterizer provided in CompactStar is able to render a small 3D model, provided as input, in a RGB pixel buffer, provided as output. It supports the surface culling, and provides a z-buffer, as well as a very little external interaction on the Shader stage, through 2 callback functions.
+The software rasterizer provided in CompactStar is able to render a small 3D model, provided as input, in a RGBA pixel buffer, provided as output. It supports the surface culling, and provides a z-buffer, as well as a very little external interaction on the Shader stage, through 2 callback functions.
 
 ## The start point
 The rasterizer task starts when the `csrRasterDraw()` function is called. This function will iterate through all the polygons contained in the model (the so called "outer loop" in the above mentioned documentation), and will apply the rasterization on each polygon (the so called "inner loop").
@@ -156,4 +161,154 @@ if (xMin > (float)(pFB->m_Width  - 1) || xMax < 0.0f ||
     return 1;
 ```
 
-Work in progress...
+## The drawing
+Once the polygon was transformed to the raster space and its visibility was tested, it is ready to be drawn. This task is performed in the `csrRasterDrawPolygon()` function, by the following code:
+
+```c
+// calculate the area to draw
+csrMathMax(0.0f,                       xMin, &xStart);
+csrMathMin((float)(pFB->m_Width  - 1), xMax, &xEnd);
+csrMathMax(0.0f,                       yMin, &yStart);
+csrMathMin((float)(pFB->m_Height - 1), yMax, &yEnd);
+
+x0 = (size_t)floor(xStart);
+x1 = (size_t)floor(xEnd);
+y0 = (size_t)floor(yStart);
+y1 = (size_t)floor(yEnd);
+
+// calculate the triangle area (multiplied by 2)
+csrRasterFindEdge(&rasterPoly.m_Vertex[0], &rasterPoly.m_Vertex[1], &rasterPoly.m_Vertex[2], &area);
+
+// iterate through pixels to draw
+for (y = y0; y <= y1; ++y)
+    for (x = x0; x <= x1; ++x)
+    {
+        pixelSample.m_X = x + 0.5f;
+        pixelSample.m_Y = y + 0.5f;
+        pixelSample.m_Z =     0.0f;
+
+        // calculate the sub-triangle areas (multiplied by 2)
+        csrRasterFindEdge(&rasterPoly.m_Vertex[1], &rasterPoly.m_Vertex[2], &pixelSample, &w0);
+        csrRasterFindEdge(&rasterPoly.m_Vertex[2], &rasterPoly.m_Vertex[0], &pixelSample, &w1);
+        csrRasterFindEdge(&rasterPoly.m_Vertex[0], &rasterPoly.m_Vertex[1], &pixelSample, &w2);
+
+        pixelVisible = 0;
+
+        // check if the pixel is visible. The culling mode is important to determine the sign
+        switch (cullingMode)
+        {
+            // clockwise
+            case 0:
+                if (w0 >= 0 && w1 >= 0 && w2 >= 0)
+                    pixelVisible = 1;
+
+                break;
+
+            // counter-clockwise
+            case 1:
+                if (w0 <= 0 && w1 <= 0 && w2 <= 0)
+                {
+                    pixelVisible = 1;
+
+                    // invert the sampler values
+                    w0 = -w0;
+                    w1 = -w1;
+                    w2 = -w2;
+                }
+
+                break;
+
+            // both
+            case 2:
+                if (w0 >= 0 && w1 >= 0 && w2 >= 0)
+                    pixelVisible = 1;
+                else
+                if (w0 <= 0 && w1 <= 0 && w2 <= 0)
+                {
+                    pixelVisible = 1;
+
+                    // invert the sampler values
+                    w0 = -w0;
+                    w1 = -w1;
+                    w2 = -w2;
+                }
+
+                break;
+
+            // error
+            default:
+                return 0;
+        }
+
+        // is pixel visible?
+        if (pixelVisible)
+        {
+            // calculate the barycentric coordinates, which are the areas of the sub-triangles
+            // divided by the area of the main triangle
+            w0 /= area;
+            w1 /= area;
+            w2 /= area;
+
+            // calculate the pixel depth
+            invZ = (rasterPoly.m_Vertex[0].m_Z * w0) +
+                   (rasterPoly.m_Vertex[1].m_Z * w1) +
+                   (rasterPoly.m_Vertex[2].m_Z * w2);
+            z    = 1.0f / invZ;
+
+            // test the pixel against the depth buffer
+            if (z < pDB->m_pData[y * pFB->m_Width + x])
+            {
+                // test passed, update the depth buffer
+                pDB->m_pData[y * pFB->m_Width + x] = z;
+
+                // calculate the default pixel color, based on the per-vertex color
+                color.m_R = w0 * pColor[0].m_R + w1 * pColor[1].m_R + w2 * pColor[2].m_R;
+                color.m_G = w0 * pColor[0].m_G + w1 * pColor[1].m_G + w2 * pColor[2].m_G;
+                color.m_B = w0 * pColor[0].m_B + w1 * pColor[1].m_B + w2 * pColor[2].m_B;
+
+                // calculate the texture coordinate
+                stCoord.m_X = ((st[0].m_X * w0) + (st[1].m_X * w1) + (st[2].m_X * w2)) * z;
+                stCoord.m_Y = ((st[0].m_Y * w0) + (st[1].m_Y * w1) + (st[2].m_Y * w2)) * z;
+
+                // for each pixel, apply the fragment shader
+                if (fOnApplyFragmentShader)
+                {
+                    // set the sampler items
+                    sampler.m_X = w0;
+                    sampler.m_Y = w1;
+                    sampler.m_Z = w2;
+
+                    fOnApplyFragmentShader(pMatrix,
+                                           pPolygon,
+                                           &stCoord,
+                                           &sampler,
+                                           z,
+                                           &color);
+                }
+
+                // limit the color components between 0.0 and 1.0
+                csrMathClamp(color.m_R, 0.0, 1.0, &color.m_R);
+                csrMathClamp(color.m_G, 0.0, 1.0, &color.m_G);
+                csrMathClamp(color.m_B, 0.0, 1.0, &color.m_B);
+
+                // write the final pixel inside the frame buffer
+                pFB->m_pPixel[y * pFB->m_Width + x].m_R = (unsigned char)(color.m_R * 255.0f);
+                pFB->m_pPixel[y * pFB->m_Width + x].m_G = (unsigned char)(color.m_G * 255.0f);
+                pFB->m_pPixel[y * pFB->m_Width + x].m_B = (unsigned char)(color.m_B * 255.0f);
+                pFB->m_pPixel[y * pFB->m_Width + x].m_A = (unsigned char)(color.m_A * 255.0f);
+            }
+        }
+    }
+```
+
+In the above code, the following tasks are performed:
+- The pixel position in the output image is calculated
+- The pixel visibility is tested, if the pixel is out of the raster space it will be rejected
+- The pixel is tested against the z-buffer, to determine if another pixel hides it
+- The fragment Shader callback function is called
+- The final pixel is written in the image buffer
+
+## The Shader functions
+The software rasterizer provides 2 Shaders in the form of 2 callback functions:
+- The vertex Shader is called from the `csrRasterGetPolygon()` function, while the rasterization stage
+- The fragment Shader is called from the `csrRasterDrawPolygon()` function, while the drawing stage
