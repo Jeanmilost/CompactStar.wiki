@@ -11,13 +11,12 @@ You will find the software raster code in the [CSR_SoftwareRaster.c](https://git
 A demo showing how to use it is also available [here](https://github.com/Jeanmilost/CompactStar/tree/master/Tools/Software%20raster).
 
 ## Basic overview
-The software rasterizer provided in CompactStar is able to render a small 3D model, provided as input, in a RGBA pixel buffer, provided as output. It supports the surface culling, and provides a z-buffer, as well as a very little external interaction on the Shader stage, through 2 callback functions.
+The software rasterizer provided in CompactStar is able to render a small 3D model, provided as input, in a RGBA pixel buffer, provided as output. It supports the surface culling, the z-buffering, and provide callback functions on the rendering stages, which act as a Shader programs substitute.
 
-## The start point
-The rasterizer task starts when the `csrRasterDraw()` function is called. This function will iterate through all the polygons contained in the model (the so called "outer loop" in the above mentioned documentation), and will apply the rasterization on each polygon (the so called "inner loop").
+To draw a model, the `csrRasterDraw()` function should be called every time a new image is required, and the resulting bitmap should be drawn on the target viewport. This function will iterate through all the polygons contained in the model (the so called "outer loop" in the above mentioned documentation), and will apply the rasterization on each polygon which was not rejected by visibility tests (the so called "inner loop").
 
 ## The transformation to the raster space
-The next step consists of transforming the polygon vertices in the raster space, which is a 2D image. This task is performed in the below function:
+For each polygon composing the model, the first step consists of transforming the polygon vertices in the raster space, which is, as mentioned above, a 2D image. This task is performed in the below function:
 
 ```c
 void csrRasterRasterizeVertex(const CSR_Vector3* pInVertex,
