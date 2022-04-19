@@ -1,18 +1,14 @@
-# The rasterization classes
-The CompactStar engine implements 2 graphics API, which are OpenGL and Metal. A small prototype of software renderer is also brovided, see below.
-
-Work in progress...
-
-# The software rasterizer
+# Introduction
 The CompactStar engine contains a little and very basic software rasterizer, mainly based on the excellent [Rasterization: a pratical Implementation](https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation) article, published on the [scratchapixel](https://www.scratchapixel.com/) website.
 
 I also based my work on the [tinyrenderer](https://github.com/ssloy/tinyrenderer) project provided by [ssltoy](https://github.com/ssloy).
 
 As the above articles will describe the rasterization process infinitely better than what I can do, I not pretend to detail how a raster works, I'll let you read the provided documentation instead, if you want. I'll instead explain how the raster is implemented in CompactStar.
 
+# The software rasterizer
 You will find the software raster code in the [CSR_SoftwareRaster.c](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_SoftwareRaster.c) and [CSR_SoftwareRaster.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_SoftwareRaster.h) files.
 
-A demo is also available [here](https://github.com/Jeanmilost/CompactStar/tree/master/Tools/Software%20raster).
+A demo showing how to use it is also available [here](https://github.com/Jeanmilost/CompactStar/tree/master/Tools/Software%20raster).
 
 ## Basic overview
 The software rasterizer provided in CompactStar is able to render a small 3D model, provided as input, in a RGBA pixel buffer, provided as output. It supports the surface culling, and provides a z-buffer, as well as a very little external interaction on the Shader stage, through 2 callback functions.
