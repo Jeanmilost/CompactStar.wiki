@@ -9,5 +9,5 @@ The CompactStar engine core is written in C, mainly because I needed a compatibi
 
 # Summary
 
-- CompactStar engine documentation
+- [CompactStar engine documentation](https://github.com/Jeanmilost/CompactStar/wiki/CompactStar-engine-documentation)
 - [What I learned with CompactStar Engine](https://github.com/Jeanmilost/CompactStar/wiki/What-I-learned-with-CompactStar-Engine)
