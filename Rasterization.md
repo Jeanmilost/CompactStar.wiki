@@ -299,7 +299,7 @@ for (y = y0; y <= y1; ++y)
 ```
 
 In the above code, the following tasks are performed:
-- The pixel position in the output image is calculated
+- The pixel position in the output image is calculated, by taking advantage of the [barycentric coordinate system](https://en.wikipedia.org/wiki/Barycentric_coordinate_system)
 - The pixel visibility is tested, if the pixel is out of the raster space it will be rejected
 - The pixel is tested against the z-buffer, to determine if another pixel hides it
 - The fragment Shader callback function is called
