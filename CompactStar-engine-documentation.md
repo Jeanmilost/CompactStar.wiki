@@ -28,8 +28,8 @@ The SDK also includes several C++ and Objective-C helper classes, which are loca
 
 # Link the dependencies
 Several third-parties dependencies may be required to work with the CompactStar SDK.
-- The [GLEW](http://glew.sourceforge.net/) library is required for all the OpenGL based rendering. This library allows the usage of advanced OpenGL functions implemented since the 2.0 version. To use it, you need to define the \Third-party\glew\include\ path in your project include options, and the \Third-party\glew\lib\Release\[Win32_x64]\ path in your project link options. **NOTE** that the Embarcadero compilers should point to the Embarcadero link path instead of the Release one.
-- The [OpenAL](https://www.openal.org/) library is required for projects which need to play a sound. To use it, you need to define the \Third-party\OpenAL\include\ path in your project include options, and the \Third-party\OpenAL\libs\[Win32_Win64]\ path in your project link options.
+- The [GLEW](http://glew.sourceforge.net/) library is required for all the OpenGL based rendering. This library allows the usage of advanced OpenGL functions implemented since the 2.0 version. To use it, you need to define the \Third-party\glew\include\ path in your project include options, and the \Third-party\glew\lib\Release\\[Win32_x64]\ path in your project link options. **NOTE** that the Embarcadero compilers should point to the Embarcadero link path instead of the Release one.
+- The [OpenAL](https://www.openal.org/) library is required for projects which need to play a sound. To use it, you need to define the \Third-party\OpenAL\include\ path in your project include options, and the \Third-party\OpenAL\libs\\[Win32_Win64]\ path in your project link options.
 - The [SXMLC](https://github.com/matthieu-labas/sxmlc) library is required to load the Collada models, which are based on the XML standards. To use it, you just need to define the \Third-party\sxml\src\ path in your project include options.
 
 # Cleanup the useless files
