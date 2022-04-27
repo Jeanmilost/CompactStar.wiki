@@ -44,7 +44,7 @@ Depending on which model you want to use in your projects, you may enable or dis
 The SDK also includes several C++ and Objective-C helper classes, which are located in the [Common](https://github.com/Jeanmilost/CompactStar/tree/master/Common) folder. Although these classes are not part of the SDK itself, they may be useful to achieve several common tasks specific to the target system or compiler, e.g initialize or shut down OpenGL, manage the OpenGL resources, create an OpenGL viewport, load a ready-to-use Shader, and so on.
 
 # Initialize the libraries
-You need to initialize the libraries in order to use them. This is commonly done in the project startup code.
+You need to initialize the libraries in order to use them. This is commonly achieved in the project startup code.
 
 ## Initialize the graphic libraries
 The graphics libraries to initialize depend on which renderer you're using:
