@@ -62,8 +62,8 @@ if (glewInit() != GLEW_OK)
 ## Initialize the sound library
 Here is the code to initialize the OpenAL sound library.
 ```c
-    // initialize OpenAL
-    csrSoundInitializeOpenAL(&g_pOpenALDevice, &g_pOpenALContext);
+// initialize OpenAL
+csrSoundInitializeOpenAL(&g_pOpenALDevice, &g_pOpenALContext);
 ```
 
 # Initialize the scene
