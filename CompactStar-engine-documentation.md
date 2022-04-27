@@ -51,7 +51,12 @@ You need to initialize the libraries in order to use them. This is commonly achi
 ## Initialize the graphic libraries
 The graphics libraries to initialize depend on which renderer you're using:
 - For the OpenGL based renderer, the OpenGL library should be initialized, as well as the GLEW library. To do that, you can use the CSR_OpenGLHelper helper class, available in the \Common\C++\Helpers\ folder.
-```c
+```cpp
+HDC   g_hDC = 0;
+HGLRC g_hRC = 0;
+
+...
+
 // enable OpenGL
 CSR_OpenGLHelper::EnableOpenGL(hWnd, &g_hDC, &g_hRC);
 
@@ -75,7 +80,7 @@ if (glewInit() != GLEW_OK)
 
 ## Initialize the sound library
 Here is the code to initialize the OpenAL sound library, it may be used in any project.
-```c
+```cpp
 ALCdevice*  g_pOpenALDevice  = nullptr;
 ALCcontext* g_pOpenALContext = nullptr;
 
