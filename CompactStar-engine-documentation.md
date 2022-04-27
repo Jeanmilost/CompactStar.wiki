@@ -27,6 +27,8 @@ Several third-parties dependencies may be required to compile the CompactStar SD
 - The [OpenAL](https://www.openal.org/) library is required for projects which need to play a sound. To use it, you need to define the \Third-party\OpenAL\include\ path in your project include options, and the \Third-party\OpenAL\libs\\[Win32_Win64]\ path in your project link options.
 - The [SXMLC](https://github.com/matthieu-labas/sxmlc) library is required to load the Collada models, which are based on the XML standards. To use it, you just need to define the \Third-party\sxml\src\ path in your project include options.
 
+**NOTE** If you're using a template, all the dependencies were already added by default, as relative paths. In case you face link errors during building time, please verify if these paths are correct. Moving the project location or creating a new project from a template in a different folder level than the template may cause this kind of issues. Also, if you don't plan to use a specific module, don't forget to remove the matching dependencies.
+
 # Include the SDK
 The CompactStar SDK is contained in the [SDK](https://github.com/Jeanmilost/CompactStar/tree/master/SDK) folder. You can include all the modules, or only those you need for your current project, e.g the CSR_Sound module isn't required if you don't plan to play a sound.
 
