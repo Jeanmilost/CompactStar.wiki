@@ -1,7 +1,7 @@
 Below is a quick documentation about how to start a project using the CompactStar Engine and SDK.
 
 # Create the project
-The CompactStar Engine provides a template which may be used as a starting point for a new project. It contains the basic features to render a scene, as well as the exposed functions to load, animate and release the scene.
+The CompactStar Engine provides a [template](https://github.com/Jeanmilost/CompactStar/tree/master/Templates) which may be used as a starting point for a new project. It contains the basic features to render a scene, as well as the exposed functions to load, animate and release the scene.
 
 ## Code::Blocks (Windows)
 The template is located in the \Templates\CodeBlocks\ folder.
@@ -21,22 +21,34 @@ The template is located in the /Templates/xCode/ folder.
 
 You can also register the template in Visual Studio, in order to reuse it later. The process to achieve that is described [here](https://medium.com/overapp-ios/create-xcode-templates-c968d4b43f7b).
 
-# Include the SDK
-The CompactStar SDK is contained in the SDK folder. You can include all the modules, or only the files you need for your current project, e.g the CSR_Sound module isn't required if you don't plan to play a sound.
-
-The SDK also includes several C++ and Objective-C helper classes, which are located in the Common folder, and may be used to perform several common tasks, as get a default Shader program, initialize and shut down OpenGL, ...
-
 # Link the dependencies
-Several third-parties dependencies may be required to work with the CompactStar SDK.
-- The [GLEW](http://glew.sourceforge.net/) library is required for all the OpenGL based rendering. This library allows the usage of advanced OpenGL functions implemented since the 2.0 version. To use it, you need to define the \Third-party\glew\include\ path in your project include options, and the \Third-party\glew\lib\Release\\[Win32_x64]\ path in your project link options. **NOTE** that the Embarcadero compilers should point to the Embarcadero link path instead of the Release one.
+Several third-parties dependencies may be required to compile the CompactStar SDK.
+- The [GLEW](http://glew.sourceforge.net/) library is required for all the OpenGL based rendering. This library allows the usage of advanced OpenGL functions implemented since the 2.0 version. To use it, you need to define the \Third-party\glew\include\ path in your project include options, and the \Third-party\glew\lib\Release\\[Win32_x64]\ path in your project link options. **NOTE** due to a different standard used for the library files (OMF instead of COFF) the Embarcadero compilers should point to the \Third-party\glew\lib\Embarcadero\ link path, and there is no 64 bit library version available for this compiler.
 - The [OpenAL](https://www.openal.org/) library is required for projects which need to play a sound. To use it, you need to define the \Third-party\OpenAL\include\ path in your project include options, and the \Third-party\OpenAL\libs\\[Win32_Win64]\ path in your project link options.
 - The [SXMLC](https://github.com/matthieu-labas/sxmlc) library is required to load the Collada models, which are based on the XML standards. To use it, you just need to define the \Third-party\sxml\src\ path in your project include options.
 
+# Include the SDK
+The CompactStar SDK is contained in the [SDK](https://github.com/Jeanmilost/CompactStar/tree/master/SDK) folder. You can include all the modules, or only those you need for your current project, e.g the CSR_Sound module isn't required if you don't plan to play a sound.
+
+In the [CSR_Common.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Common.h) file you may find the following defines:
+```c
+// enable or disable model formats
+#define USE_MDL       // Quake I model format
+#define USE_IQM       // Inter-Quake model format
+#define USE_COLLADA   // Collada model format, EXPERIMENTAL (not fully supported)
+#define USE_X         // DirectX model format, EXPERIMENTAL (not fully supported)
+#define USE_WAVEFRONT // WaveFront model format, EXPERIMENTAL (not fully supported)
+```
+Depending on which model you want to use in your projects, you may enable or disable these defines, thus the matching module no longer needs to be included in the project. It may be particularly important for the `USE_COLLADA` define, because to compile the Collada module you need to include the SXMLC library to your project. Be aware, however, that changing the define configuration will impact all the projects sharing the same SDK. For that reason, if you need a different configuration for each project, you may either disable entirely the defines here and manage them from the project properties, or copy the SDK in another folder and change its configuration locally.
+
+The SDK also includes several C++ and Objective-C helper classes, which are located in the [Common](https://github.com/Jeanmilost/CompactStar/tree/master/Common) folder. Although these classes are not part of the SDK itself, they may be useful to achieve several common tasks specific to the target system or compiler, e.g initialize or shut down OpenGL, manage the OpenGL resources, create an OpenGL viewport, load a ready-to-use Shader, and so on.
+
 # Initialize the libraries
-You need to initialize the libraries in order to use them.
+You need to initialize the libraries in order to use them. This is commonly done in the project startup code.
 
 ## Initialize the graphic libraries
-Here is the code to initialize the graphic libraries, which are OpenGL and GLEW. For OpenGL, you can use the CSR_OpenGLHelper helper class, available in the \Common\C++\Helpers\ folder.
+The graphics libraries to initialize depend on which renderer you're using:
+- For the OpenGL based renderer, the OpenGL library should be initialized, as well as the GLEW library. To do that, you can use the CSR_OpenGLHelper helper class, available in the \Common\C++\Helpers\ folder.
 ```c
 // enable OpenGL
 CSR_OpenGLHelper::EnableOpenGL(hWnd, &g_hDC, &g_hRC);
