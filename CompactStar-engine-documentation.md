@@ -56,6 +56,7 @@ if (glewInit() != GLEW_OK)
 ```
 
 **NOTE** For the MacOS/iOS projects, the Metal renderer is automatically initialized with the view controller, for that reason there is nothing special to do. It's the same situation for the OpenGL view controller.
+
 **NOTE** If you're using the template, the code to initialize the required graphics libraries is already implemented.
 
 ## Initialize the sound library
