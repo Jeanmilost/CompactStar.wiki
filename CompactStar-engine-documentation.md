@@ -76,6 +76,11 @@ if (glewInit() != GLEW_OK)
 ## Initialize the sound library
 Here is the code to initialize the OpenAL sound library, it may be used in any project.
 ```c
+ALCdevice*  g_pOpenALDevice  = nullptr;
+ALCcontext* g_pOpenALContext = nullptr;
+
+...
+
 // initialize OpenAL
 csrSoundInitializeOpenAL(&g_pOpenALDevice, &g_pOpenALContext);
 ```
