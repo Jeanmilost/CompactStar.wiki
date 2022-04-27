@@ -90,11 +90,14 @@ ALCcontext* g_pOpenALContext = nullptr;
 csrSoundInitializeOpenAL(&g_pOpenALDevice, &g_pOpenALContext);
 ```
 
-# Initialize the scene
-Below are the basic steps to initialize a scene.
+# Make the scene to work
+Below are the basic steps to make the scene to work.
+
+## Create the scene object
+First of all you need to create a scene object, which will manage the models to draw.
 
 ## Load the shaders
-To render a model in the scene you need a shader. The CompactStar Engine provides several default 
+To render a model in the scene you need a Shader. The CompactStar Engine provides several default 
 
 # Load the models
 
