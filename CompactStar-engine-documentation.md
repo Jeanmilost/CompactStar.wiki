@@ -6,7 +6,7 @@ The CompactStar Engine provides a [template](https://github.com/Jeanmilost/Compa
 ## Code::Blocks (Windows)
 The template is located in the \Templates\CodeBlocks\ folder.
 
-You can also register the template in CodeBlocks, in order to reuse it later, by clicking on the File->Save project as template... menu item, while the project is opened in the editor. Be aware, however, that the new project created from the template need to be deployed in the same folder level as the source template, otherwise you'll have to modify the linked files and third-party libraries manually, in the project properties.
+You can also register the template in CodeBlocks, in order to reuse it later, by clicking on the _File->Save project as template..._ menu item, while the project is opened in the editor. Be aware, however, that the new project created from the template need to be deployed in the same folder level as the source template, otherwise you'll have to modify the linked files and third-party libraries manually, in the project properties.
 
 ## Embarcadero
 The template is located in the \Templates\Embarcadero\ folder.
