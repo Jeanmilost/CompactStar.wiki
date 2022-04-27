@@ -66,13 +66,13 @@ if (glewInit() != GLEW_OK)
     return 0;
 }
 ```
+- For the Metal based renderer, the Metal library is automatically initialized by the provided view, for that reason there is nothing special to do.
+- It's the same situation if you're using OpenGLES in a MacOS/iOS project.
 
-**NOTE** For the MacOS/iOS projects, the Metal renderer is automatically initialized with the view controller, for that reason there is nothing special to do. It's the same situation for the OpenGL view controller.
-
-**NOTE** If you're using the template, the code to initialize the required graphics libraries is already implemented.
+**NOTE** If you're using a template, the code to initialize the required graphics libraries is already implemented. You may also refer to the demos for further implementation details.
 
 ## Initialize the sound library
-Here is the code to initialize the OpenAL sound library.
+Here is the code to initialize the OpenAL sound library, it may be used in any project.
 ```c
 // initialize OpenAL
 csrSoundInitializeOpenAL(&g_pOpenALDevice, &g_pOpenALContext);
