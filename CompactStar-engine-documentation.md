@@ -32,17 +32,64 @@ Several third-parties dependencies may be required to work with the CompactStar 
 - The [OpenAL](https://www.openal.org/) library is required for projects which need to play a sound. To use it, you need to define the \Third-party\OpenAL\include\ path in your project include options, and the \Third-party\OpenAL\libs\\[Win32_Win64]\ path in your project link options.
 - The [SXMLC](https://github.com/matthieu-labas/sxmlc) library is required to load the Collada models, which are based on the XML standards. To use it, you just need to define the \Third-party\sxml\src\ path in your project include options.
 
-# Cleanup the useless files
+# Initialize the libraries
+You need to initialize the libraries in order to use them.
 
-# Add the required functions
+## Initialize the graphic libraries
+Here is the code to initialize the graphic libraries, which are OpenGL and GLEW. For OpenGL, you can use the CSR_OpenGLHelper helper class, available in the \Common\C++\Helpers\ folder.
+```c
+// enable OpenGL
+CSR_OpenGLHelper::EnableOpenGL(hWnd, &g_hDC, &g_hRC);
 
-# Load the shaders
+// stop GLEW crashing on OSX :-/
+glewExperimental = GL_TRUE;
+
+// initialize GLEW
+if (glewInit() != GLEW_OK)
+{
+    // shutdown OpenGL
+    CSR_OpenGLHelper::DisableOpenGL(hWnd, g_hDC, g_hRC);
+
+    // close the app
+    return 0;
+}
+```
+
+**NOTE** For the MacOS/iOS projects, the Metal renderer is automatically initialized with the view controller, for that reason there is nothing special to do. It's the same situation for the OpenGL view controller.
+**NOTE** If you're using the template, the code to initialize the required graphics libraries is already implemented.
+
+## Initialize the sound library
+Here is the code to initialize the OpenAL sound library.
+```c
+    // initialize OpenAL
+    csrSoundInitializeOpenAL(&g_pOpenALDevice, &g_pOpenALContext);
+```
+
+# Initialize the scene
+Below are the basic steps to initialize a scene.
+
+## Load the shaders
+To render a model in the scene you need a shader. The CompactStar Engine provides several default 
 
 # Load the models
 
 # Create the scene
 
 # Final cleanup
+
+## Shut down the graphics libraries
+If you previously initialized the graphic libraries, you'll need to shut down them by using the below code.
+```c
+// shutdown OpenGL
+CSR_OpenGLHelper::DisableOpenGL(hWnd, g_hDC, g_hRC);
+```
+
+## Shut down the sound library
+If you previously initialized the sound library, you'll need to shut down it by using the below code.
+```c
+// release OpenAL interface
+csrSoundReleaseOpenAL(g_pOpenALDevice, g_pOpenALContext);
+```
 
 # SDK documentation
 You can find the whole SDK documentation [here](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html). You just need to open the index.html file in your favorite browser.
