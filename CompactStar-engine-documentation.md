@@ -132,7 +132,7 @@ g_pScene->m_Color.m_A = 1.0f;
 You may find the whole `CSR_Scene` and `CSR_SceneContext` description in the provided [documentation](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html).
 
 ## Load the shaders
-To render a model in the scene you need a Shader. The CompactStar Engine provides several default Shader, ready to be used. If you want to draw a simple model, e.g  a colored or textured model, you may use one of the Shader provided in the `CSR_ShaderHelper` class. Below is a code example about how to load a Shader in the CompactStar Engine:
+To render a model in the scene you need a Shader. The CompactStar Engine provides several default Shader, ready to be used. If you want to draw a simple model, e.g  a colored or textured model, you may use one of the Shader provided in the `CSR_ShaderHelper` class. Below is a code example showing how to load a Shader in the CompactStar Engine:
 
 ```cpp
 const std::string vsTextured = CSR_ShaderHelper::GetVertexShader  (CSR_ShaderHelper::IEShaderType::IE_ST_Texture);
@@ -157,7 +157,7 @@ g_pShader->m_TexCoordSlot = glGetAttribLocation (g_pShader->m_ProgramID, "csr_aT
 g_pShader->m_TextureSlot  = glGetUniformLocation(g_pShader->m_ProgramID, "csr_sTexture");
 ```
 
-Once the Shader loaded, it's important to declare the scene viewport. This may be achieved with the following code:
+Once the Shader is loaded, it's important to declare the scene viewport. This may be achieved with the following code:
 ```cpp
 // update the viewport
 CSR_OpenGLHelper::CreateViewport((float)w,
@@ -169,10 +169,100 @@ CSR_OpenGLHelper::CreateViewport((float)w,
 ```
 
 # Load the models
+Once the scene initialized, you may add one or several models to it. The below code shows how to load and add an Inter-Quake Model (.iqm) in the scene
 
-# Create the scene
+```cpp
+// configure the vertex format
+vertexFormat.m_HasNormal         = 0;
+vertexFormat.m_HasTexCoords      = 1;
+vertexFormat.m_HasPerVertexColor = 1;
+
+vertexCulling.m_Face = CSR_CF_CW;
+vertexCulling.m_Type = CSR_CT_Back;
+
+// configure the material
+material.m_Color       = 0xFFFFFFFF;
+material.m_Transparent = 0;
+material.m_Wireframe   = 0;
+
+// load the IQM model
+g_pModel = csrIQMOpen((g_SceneDir + IQM_FILE).c_str(),
+                     &vertexFormat,
+                     &vertexCulling,
+                     &material,
+                      0,
+                      0,
+                      0,
+                      OnLoadTexture,
+                      OnApplySkin,
+                      0);
+
+BuildModelMatrix(&g_Matrix);
+
+// add the model to the scene
+csrSceneAddIQM(g_pScene, g_pModel, 0, 0);
+csrSceneAddModelMatrix(g_pScene, g_pModel, &g_Matrix);
+```
+
+You may refer to the [documentation](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html) to find the description of the different supported models, and to the provided demos to show how to use them.
+
+# Load and play the sounds
+To load a sound, you can use the `csrSoundOpenWavFile()` function, as shown in the example code below:
+
+```cpp
+CSR_Sound* g_pFootStepLeftSound  = nullptr;
+CSR_Sound* g_pFootStepRightSound = nullptr;
+
+...
+
+// load the sound files
+g_pFootStepLeftSound  = csrSoundOpenWavFile(g_pOpenALDevice, g_pOpenALContext, (g_SceneDir + FOOT_STEP_LEFT_SOUND_FILE).c_str());
+g_pFootStepRightSound = csrSoundOpenWavFile(g_pOpenALDevice, g_pOpenALContext, (g_SceneDir + FOOT_STEP_RIGHT_SOUND_FILE).c_str());
+
+// change the volume
+csrSoundChangeVolume(g_pFootStepLeftSound,  0.2f);
+csrSoundChangeVolume(g_pFootStepRightSound, 0.2f);
+```
+
+To play or stop a sound, you just need to call the following functions:
+```cpp
+csrSoundPlay(g_pFootStepLeftSound);
+
+...
+
+csrSoundStop(g_pFootStepLeftSound);
+```
+
+You may refer to the [documentation](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html) to find the description of the whole `CSR_Sound` module.
 
 # Final cleanup
+Once the application is closing, the scene needs to be cleaned up. Below are the different steps to achieve that
+
+## Release the shader
+To release the Shader, just call the `csrOpenGLShaderRelease()` function, as in the below example:
+```cpp
+// release the shader
+csrOpenGLShaderRelease(g_pShader);
+```
+
+## Release the scene
+To release the scene, just call the `csrSceneRelease()` function. This will automatically release all the used resources. The below code example shows how to achieve that:
+```cpp
+// release the scene
+csrSceneRelease(g_pScene, OnDeleteTexture);
+```
+
+## Stop and release the sounds
+If you loaded several sounds in your scene, you can release them with the `csrSoundRelease()` function. Below is an example showing how to achieve that:
+```cpp
+// stop running step sound, if needed
+csrSoundStop(g_pFootStepLeftSound);
+csrSoundStop(g_pFootStepRightSound);
+
+// release OpenAL interface
+csrSoundRelease(g_pFootStepLeftSound);
+csrSoundRelease(g_pFootStepRightSound);
+```
 
 ## Shut down the graphics libraries
 If you previously initialized the graphic libraries, you'll need to shut down them by using the below code.
