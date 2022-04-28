@@ -104,7 +104,7 @@ glDepthRangef(0.0f, 1.0f);
 ```
 
 ## Create the scene object
-First of all you need to create a scene object, which will manage the models to draw. You may achieve that by declaring the following variables:
+To add a scene in your project, you need to create a scene object, which will manage the models to draw. You may achieve that by declaring the following variables:
 ```cpp
 CSR_Scene*       g_pScene       = nullptr;
 CSR_SceneContext g_SceneContext;
