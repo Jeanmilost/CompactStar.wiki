@@ -131,7 +131,7 @@ g_pScene->m_Color.m_A = 1.0f;
 
 You may find the whole `CSR_Scene` and `CSR_SceneContext` description in the provided [documentation](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html).
 
-## Load the Shaders
+## Create and load the Shaders
 To render a model in the scene you need a [Shader](https://learnopengl.com/Getting-started/Shaders). You may write your own Shader program, or you may use one of the Shaders provided in the `CSR_ShaderHelper` class. Below is a code example showing how to load a Shader in the CompactStar Engine:
 
 ```cpp
