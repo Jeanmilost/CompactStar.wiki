@@ -157,6 +157,22 @@ g_pShader->m_TexCoordSlot = glGetAttribLocation (g_pShader->m_ProgramID, "csr_aT
 g_pShader->m_TextureSlot  = glGetUniformLocation(g_pShader->m_ProgramID, "csr_sTexture");
 ```
 
+If you pretend to write your own OpenGL Shader program, be aware that the CompactStar scene object may require several standardized slots, which are:
+```cpp
+GLint  m_VertexSlot;   // it's the vertex buffer data - identified by the csr_aVertices attribute in the OpenGL Shader program
+GLint  m_NormalSlot;   // it's the normal buffer data - identified by the csr_aNormal attribute in the OpenGL Shader program
+GLint  m_ColorSlot;    // it's the vertex color buffer data - identified by the csr_aColor attribute in the OpenGL Shader program
+GLint  m_TexCoordSlot; // it's the uv texture coordinate buffer data - identified by the csr_aTexCoord attribute in the OpenGL Shader program
+GLint  m_TextureSlot;  // it's the texture sampler - identified by the csr_sTexture sampler in the OpenGL Shader program
+GLint  m_BumpMapSlot;  // it's the bump map texture sampler - identified by the csr_sBumpMap sampler in the OpenGL Shader program
+GLint  m_CubemapSlot;  // it's the cube map texture sampler - identified by the csr_sCubemap sampler in the OpenGL Shader program
+GLint  m_ModelSlot;    // it's the model matrix - identified by the csr_uModel uniform in the OpenGL Shader program
+```
+
+You will also need to define the `csr_uProjection` and `csr_uView` uniforms in the Shader program, for the projection and view matrices, respectively.
+
+This is not a limitation, and you can add as additional slots as you need, but you'll have to provide the data for these slots, because the scene object cannot do that for you. You may take a look to the Bot demo in order to see e.g how an additional alpha blending effect is handled in a custom Shader program.
+
 Once the Shader is loaded, it's important to declare the scene viewport. This may be achieved with the following code:
 ```cpp
 // update the viewport
