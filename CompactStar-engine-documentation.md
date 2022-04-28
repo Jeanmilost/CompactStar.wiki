@@ -50,7 +50,7 @@ You need to initialize the libraries in order to use them. This is commonly achi
 
 ## Initialize the graphic libraries
 The graphics libraries to initialize depend on which renderer you're using:
-- For the OpenGL based renderer, the OpenGL library should be initialized, as well as the GLEW library. To do that, you can use the CSR_OpenGLHelper helper class, available in the \Common\C++\Helpers\ folder.
+- For the OpenGL based renderer, the OpenGL library should be initialized, as well as the GLEW library. To do that, you can use the CSR_OpenGLHelper helper class, available in the [\Common\C++\Helpers\]() folder.
 ```cpp
 HDC   g_hDC = 0;
 HGLRC g_hRC = 0;
@@ -236,7 +236,7 @@ csrSoundStop(g_pFootStepLeftSound);
 You may refer to the [documentation](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html) to find the description of the whole `CSR_Sound` module.
 
 # Final cleanup
-Once the application is closing, the scene needs to be cleaned up. Below are the different steps to achieve that
+While the application is closing, the scene needs to be cleaned up. This is commonly achieved in the `DeleteScene()` function, called from the application shut down code.
 
 ## Release the shader
 To release the Shader, just call the `csrOpenGLShaderRelease()` function, as in the below example:
