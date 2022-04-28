@@ -4,26 +4,26 @@ Below is a quick documentation about how to start a project using the CompactSta
 The CompactStar Engine provides a [template](https://github.com/Jeanmilost/CompactStar/tree/master/Templates) which may be used as a starting point for a new project. It contains the basic features to render a scene, as well as the exposed functions to load, animate and release the scene.
 
 ## Code::Blocks (Windows)
-The template is located in the \Templates\CodeBlocks\ folder.
+The template is located in the [\\Templates\CodeBlocks\\]() folder.
 
 You can also register the template in CodeBlocks, in order to reuse it later, by clicking on the _File->Save project as template..._ menu item, while the project is opened in the editor. Be aware, however, that the new project created from the template need to be deployed in the same folder level as the source template, otherwise you'll have to modify the linked files and third-party libraries manually, in the project properties.
 
 ## Embarcadero
-The template is located in the \Templates\Embarcadero\ folder.
+The template is located in the [\\Templates\Embarcadero\\]() folder.
 
 ## Visual Studio (Windows)
-The template is located in the \Templates\Visual Studio\ folder.
+The template is located in the [\\Templates\Visual Studio\\]() folder.
 
 You can also register the template in Visual Studio, in order to reuse it later. The process to achieve that is described [here](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-create-project-templates?view=vs-2022). Be aware, however, that the new project created from the template need to be deployed in the same folder level as the source template, otherwise you'll have to modify the linked files and third-party libraries manually, in the project properties.
 
 ## xCode
-The template is located in the /Templates/xCode/ folder.
+The template is located in the [/Templates/xCode/]() folder.
 
 You can also register the template in xCode, in order to reuse it later. The process to achieve that is described [here](https://medium.com/overapp-ios/create-xcode-templates-c968d4b43f7b).
 
 # Link the dependencies
 Several third-parties dependencies may be required to compile the CompactStar SDK.
-- The [GLEW](http://glew.sourceforge.net/) library is required for all the OpenGL based rendering. This library allows the usage of advanced OpenGL functions implemented since the 2.0 version. To use it, you need to define the \Third-party\glew\include\ path in your project include options, and the \Third-party\glew\lib\Release\\[Win32_x64]\ path in your project link options. **NOTE** due to a different standard used for the library files (OMF instead of COFF) the Embarcadero compilers should point to the \Third-party\glew\lib\Embarcadero\ link path, and there is no 64 bit library version available for this compiler.
+- The [GLEW](http://glew.sourceforge.net/) library is required for all the [OpenGL](https://www.opengl.org/sdk/) based rendering. This library allows the usage of advanced OpenGL functions implemented since the 2.0 version. To use it, you need to define the \Third-party\glew\include\ path in your project include options, and the \Third-party\glew\lib\Release\\[Win32_x64]\ path in your project link options. **NOTE** due to a different standard used for the library files (OMF instead of COFF) the Embarcadero compilers should point to the \Third-party\glew\lib\Embarcadero\ link path, and there is no 64 bit library version available for this compiler.
 - The [OpenAL](https://www.openal.org/) library is required for projects which need to play a sound. To use it, you need to define the \Third-party\OpenAL\include\ path in your project include options, and the \Third-party\OpenAL\libs\\[Win32_Win64]\ path in your project link options.
 - The [SXMLC](https://github.com/matthieu-labas/sxmlc) library is required to load the Collada models, which are based on the XML standards. To use it, you just need to define the \Third-party\sxml\src\ path in your project include options.
 
