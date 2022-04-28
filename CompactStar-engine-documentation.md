@@ -79,7 +79,7 @@ if (glewInit() != GLEW_OK)
 **NOTE** If you're using a template, the code to initialize the required graphics libraries is already implemented. You may also refer to the demos for further implementation details.
 
 ## Initialize the sound library
-Here is the code to initialize the OpenAL sound library, it may be used in any project.
+Here is the code to initialize the [OpenAL](https://www.openal.org/) sound library, it may be used in any project.
 ```cpp
 ALCdevice*  g_pOpenALDevice  = nullptr;
 ALCcontext* g_pOpenALContext = nullptr;
