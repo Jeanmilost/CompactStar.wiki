@@ -296,5 +296,3 @@ csrSoundReleaseOpenAL(g_pOpenALDevice, g_pOpenALContext);
 
 # SDK documentation
 You can find the whole SDK documentation [here](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html). You just need to open the index.html file in your favorite browser.
-
-Also don't hesitate to refer to the provided demos to see several implementations of the above description.
