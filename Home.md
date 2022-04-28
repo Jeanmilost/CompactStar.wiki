@@ -5,7 +5,7 @@ However, the idea never was to provide a complete and working game engine, altho
 
 But I wanted to maintain a clear and well commented code. So in this bubbling of ideas, maybe someone may find something interesting to use and reuse in his own projects.
 
-The CompactStar engine core is written in C, mainly because I needed a compatibility with the [Mobile C Compiler](https://apps.apple.com/us/app/mobile-c-c-c-compiler/id1090924591). Several demo for this compiler are also available [here](https://github.com/dztall/ucc/tree/master/3D%20engine/CompactStar%20Engine).
+The CompactStar engine core is written in C, mainly because I needed a compatibility with the [Mobile C Compiler](https://apps.apple.com/us/app/mobile-c-c-c-compiler/id1090924591). Several demos for this compiler are also available [here](https://github.com/dztall/ucc/tree/master/3D%20engine/CompactStar%20Engine).
 
 # Summary
 
