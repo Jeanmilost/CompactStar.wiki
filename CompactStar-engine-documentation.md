@@ -131,8 +131,8 @@ g_pScene->m_Color.m_A = 1.0f;
 
 You may find the whole `CSR_Scene` and `CSR_SceneContext` description in the provided [documentation](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html).
 
-## Load the shaders
-To render a model in the scene you need a Shader. The CompactStar Engine provides several default Shader, ready to be used. If you want to draw a simple model, e.g  a colored or textured model, you may use one of the Shader provided in the `CSR_ShaderHelper` class. Below is a code example showing how to load a Shader in the CompactStar Engine:
+## Load the Shader
+To render a model in the scene you need a [Shader](https://learnopengl.com/Getting-started/Shaders). You may write your own Shader program, or use one of the default Shader provided by the CompactStar Engine. If you want to draw a simple model, e.g a colored or textured one, you may use one of the Shader provided in the `CSR_ShaderHelper` class. Below is a code example showing how to load a Shader in the CompactStar Engine:
 
 ```cpp
 const std::string vsTextured = CSR_ShaderHelper::GetVertexShader  (CSR_ShaderHelper::IEShaderType::IE_ST_Texture);
