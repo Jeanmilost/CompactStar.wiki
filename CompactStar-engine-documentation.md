@@ -93,11 +93,80 @@ csrSoundInitializeOpenAL(&g_pOpenALDevice, &g_pOpenALContext);
 # Make the scene to work
 Below are the basic steps to make the scene to work.
 
+## Configure OpenGL
+If you're using OpenGL, the first task to achieve is to configure it. In your `InitScene()` function, you may e.g add the following code:
+```cpp
+// configure OpenGL depth testing
+glEnable(GL_DEPTH_TEST);
+glDepthMask(GL_TRUE);
+glDepthFunc(GL_LEQUAL);
+glDepthRangef(0.0f, 1.0f);
+```
+
 ## Create the scene object
-First of all you need to create a scene object, which will manage the models to draw.
+First of all you need to create a scene object, which will manage the models to draw. You may achieve that by declaring the following variables:
+```cpp
+CSR_Scene*       g_pScene       = nullptr;
+CSR_SceneContext g_SceneContext;
+```
+
+Once declared, the variables may be initialized, e.g in your `InitScene()` function. Below is a code example showing how to achieve that:
+```cpp
+// create the default scene
+g_pScene = csrSceneCreate();
+
+// create the scene context
+csrSceneContextInit(&g_SceneContext);
+g_SceneContext.m_fOnSceneBegin = OnSceneBegin;
+g_SceneContext.m_fOnSceneEnd   = OnSceneEnd;
+g_SceneContext.m_fOnGetShader  = OnGetShader;
+g_SceneContext.m_fOnGetID      = OnGetID;
+
+// configure the scene background color
+g_pScene->m_Color.m_R = 0.45f;
+g_pScene->m_Color.m_G = 0.8f;
+g_pScene->m_Color.m_B = 1.0f;
+g_pScene->m_Color.m_A = 1.0f;
+```
+
+You may find the whole `CSR_Scene` and `CSR_SceneContext` description in the provided [documentation](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html).
 
 ## Load the shaders
-To render a model in the scene you need a Shader. The CompactStar Engine provides several default 
+To render a model in the scene you need a Shader. The CompactStar Engine provides several default Shader, ready to be used. If you want to draw a simple model, e.g  a colored or textured model, you may use one of the Shader provided in the `CSR_ShaderHelper` class. Below is a code example about how to load a Shader in the CompactStar Engine:
+
+```cpp
+const std::string vsTextured = CSR_ShaderHelper::GetVertexShader  (CSR_ShaderHelper::IEShaderType::IE_ST_Texture);
+const std::string fsTextured = CSR_ShaderHelper::GetFragmentShader(CSR_ShaderHelper::IEShaderType::IE_ST_Texture);
+
+// load the shader
+g_pShader = csrOpenGLShaderLoadFromStr(vsTextured.c_str(),
+                                       vsTextured.length(),
+                                       fsTextured.c_str(),
+                                       fsTextured.length(),
+                                       0,
+                                       0);
+
+// succeeded?
+if (!g_pShader)
+    return false;
+
+// get shader attributes
+g_pShader->m_VertexSlot   = glGetAttribLocation (g_pShader->m_ProgramID, "csr_aVertices");
+g_pShader->m_ColorSlot    = glGetAttribLocation (g_pShader->m_ProgramID, "csr_aColor");
+g_pShader->m_TexCoordSlot = glGetAttribLocation (g_pShader->m_ProgramID, "csr_aTexCoord");
+g_pShader->m_TextureSlot  = glGetUniformLocation(g_pShader->m_ProgramID, "csr_sTexture");
+```
+
+Once the Shader loaded, it's important to declare the scene viewport. This may be achieved with the following code:
+```cpp
+// update the viewport
+CSR_OpenGLHelper::CreateViewport((float)w,
+                                 (float)h,
+                                 0.01f,
+                                 100.0f,
+                                 g_pShader,
+                                 g_pScene->m_ProjectionMatrix);
+```
 
 # Load the models
 
