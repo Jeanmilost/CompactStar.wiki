@@ -19,7 +19,7 @@ You can also register the template in Visual Studio, in order to reuse it later.
 ## xCode
 The template is located in the /Templates/xCode/ folder.
 
-You can also register the template in Visual Studio, in order to reuse it later. The process to achieve that is described [here](https://medium.com/overapp-ios/create-xcode-templates-c968d4b43f7b).
+You can also register the template in xCode, in order to reuse it later. The process to achieve that is described [here](https://medium.com/overapp-ios/create-xcode-templates-c968d4b43f7b).
 
 # Link the dependencies
 Several third-parties dependencies may be required to compile the CompactStar SDK.
