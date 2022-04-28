@@ -1,6 +1,6 @@
 Below is a quick documentation about how to start a project using the CompactStar Engine and SDK.
 
-# Create the project
+# Create a project
 The CompactStar Engine provides a [template](https://github.com/Jeanmilost/CompactStar/tree/master/Templates) which may be used as a starting point for a new project. It contains the basic features to render a scene, as well as the exposed functions to load, animate and release the scene.
 
 ## Code::Blocks (Windows)
