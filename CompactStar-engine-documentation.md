@@ -30,7 +30,7 @@ Several third-parties dependencies may be required to compile the CompactStar SD
 **NOTE** If you're using a template, all the dependencies were already added by default, as relative paths. In case you face link errors during building time, please verify if these paths are correct. Moving the project location or creating a new project from a template in a different folder level than the template may cause this kind of issues. Also, if you don't plan to use a specific module, don't forget to remove the matching dependencies.
 
 # Include the SDK
-The CompactStar SDK is contained in the [SDK](https://github.com/Jeanmilost/CompactStar/tree/master/SDK) folder. You can include all the modules, or only those you need for your current project, e.g the CSR_Sound module isn't required if you don't plan to play a sound.
+The CompactStar SDK is contained in the [SDK](https://github.com/Jeanmilost/CompactStar/tree/master/SDK) folder. You can include all the modules, or only those you need for your current project, e.g the `CSR_Sound` module isn't required if you don't plan to play a sound.
 
 In the [CSR_Common.h](https://github.com/Jeanmilost/CompactStar/blob/master/SDK/CSR_Common.h) file you may find the following defines:
 ```c
@@ -297,4 +297,4 @@ csrSoundReleaseOpenAL(g_pOpenALDevice, g_pOpenALContext);
 # SDK documentation
 You can find the whole SDK documentation [here](https://github.com/Jeanmilost/CompactStar/tree/master/Documentation/html). You just need to open the index.html file in your favorite browser.
 
-Also don't hesitate to refer to the provided demos to show several implementations of the above description.
+Also don't hesitate to refer to the provided demos to see several implementations of the above description.
