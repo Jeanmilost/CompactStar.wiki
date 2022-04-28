@@ -74,7 +74,7 @@ if (glewInit() != GLEW_OK)
 }
 ```
 - For the [Metal](https://developer.apple.com/metal/) based renderer, the Metal library is automatically initialized by the provided view, for that reason there is nothing special to do.
-- It's the same situation if you're using OpenGLES in a MacOS/iOS project.
+- It's the same situation if you're using [OpenGLES](https://www.khronos.org/opengles/) in a MacOS/iOS project.
 
 **NOTE** If you're using a template, the code to initialize the required graphics libraries is already implemented. You may also refer to the demos for further implementation details.
 
