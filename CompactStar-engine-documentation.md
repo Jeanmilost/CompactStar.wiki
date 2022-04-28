@@ -50,7 +50,7 @@ You need to initialize the libraries in order to use them. This is commonly achi
 
 ## Initialize the graphic libraries
 The graphics libraries to initialize depend on which renderer you're using:
-- For the OpenGL based renderer, the OpenGL library should be initialized, as well as the GLEW library. To do that, you can use the CSR_OpenGLHelper helper class, available in the [\Common\C++\Helpers\](https://github.com/Jeanmilost/CompactStar/tree/master/Common/C%2B%2B/Helpers) folder.
+- For the OpenGL based renderer, the OpenGL library should be initialized, as well as the GLEW library. To do that, you can use the CSR_OpenGLHelper helper class, available in the [\\Common\C++\Helpers\\](https://github.com/Jeanmilost/CompactStar/tree/master/Common/C%2B%2B/Helpers) folder.
 ```cpp
 HDC   g_hDC = 0;
 HGLRC g_hRC = 0;
