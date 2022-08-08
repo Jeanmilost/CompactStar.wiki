@@ -2,7 +2,7 @@
 
 Below is a very simple method to create high quality animated characters which may be loaded with the IQM reader.
 
-## Prerequisites
+# Prerequisites
 
 You will need the following applications, all of them are free and may be downloaded from their official website:
 
