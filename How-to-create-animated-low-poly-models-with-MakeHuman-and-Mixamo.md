@@ -1,6 +1,6 @@
 # Introduction
 
-Below is a very simple method to create high quality animated characters which may be loaded with the CompactStar engine.
+Below is a very simple method to create high quality animated characters which may be loaded as IQM models with the CompactStar engine.
 
 # Prerequisites
 
