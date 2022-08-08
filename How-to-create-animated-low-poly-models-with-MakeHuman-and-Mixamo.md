@@ -17,7 +17,7 @@ An account to the [Adobe Mixamo](https://www.mixamo.com/) website is also requir
 
 The first step is to create a character with Makehuman. The application provides a very large range of parameters allowing to create a huge variety of human characters, and in addition, the application provides a large library of clothes, topologies, and accessories, created and shared by other users.
 
-![](Common/Images/Wiki/makehuman.png)
+![](https://github.com/Jeanmilost/CompactStar/blob/master/Common/Images/Wiki/makehuman.png)
 To create a character exportable as an .iqm model, you will need to:
 
 * Under the _Geometries=>Topologies_ tab, select the **Proxy741** proxy, or any available low polygon proxy. Don't use a proxy containing too many polygons, otherwise the export to .iqm file may fail later.
