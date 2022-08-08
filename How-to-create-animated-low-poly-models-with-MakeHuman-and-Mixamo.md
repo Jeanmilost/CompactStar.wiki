@@ -8,7 +8,7 @@ You will need the following applications, all of them are free and may be downlo
 
 * [Makehuman](http://www.makehumancommunity.org/)
 * [Blender](https://www.blender.org/)
-* The [Inter-Quake Model](https://github.com/lsalzman/iqm) explorer for Blender
+* The [Inter-Quake Model](https://github.com/lsalzman/iqm) exporter for Blender
 * [HxD Editor](https://mh-nexus.de/en/hxd/)
 
 An account to the [Adobe Mixamo](https://www.mixamo.com/) website is also required, you can create one for free if you still don't have one.
