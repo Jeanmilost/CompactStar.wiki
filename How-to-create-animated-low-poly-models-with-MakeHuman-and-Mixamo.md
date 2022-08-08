@@ -1,4 +1,4 @@
-# How to create animated low poly models with Makehuman and Mixamo
+# Introduction
 
 Below is a very simple method to create high quality animated characters which may be loaded with the IQM reader.
 
@@ -13,7 +13,7 @@ You will need the following applications, all of them are free and may be downlo
 
 An account to the [Adobe Mixamo](https://www.mixamo.com/) website is also required, you can create one for free if you still don't have one.
 
-## Create the character with Makehuman
+# Create the character with Makehuman
 
 The first step is to create a character with Makehuman. The application provides a very large range of parameters allowing to create a huge variety of human characters, and in addition, the application provides a large library of clothes, topologies, and accessories, created and shared by other users.
 
@@ -26,7 +26,7 @@ To create a character exportable as an .iqm model, you will need to:
 * Under the _Pose/Animate=>Skeleton_ tab, select the **Game Engine** skeleton.
 * Once ready, under the _Files=>Export_ tab, select the **Filmbox (fbx)** mesh format. Ensure that the **Feet on ground** and **Binary FBX** options are checked, then select a name and click on the **Export** button.
 
-## Animate with Mixamo
+# Animate with Mixamo
 
 The second step is to animate your character with Mixamo. The website provides a very large range of ready-to-use realistic animations, you just need to select which you want and to configure it.
 
@@ -39,7 +39,7 @@ To animate your model, you will need to:
 * Check the **In place** checkbox, and configure your animation.
 * Click on the _Download_ button, and select **FBX Binary (.fbx)** and **With skin** options. Click again on the Download button.
 
-## Convert to .iqm with Blender
+# Convert to .iqm with Blender
 
 The third step is to convert the animated .fbx model to .iqm with Blender.
 
