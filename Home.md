@@ -11,4 +11,4 @@ The CompactStar engine core is written in C, mainly because I needed a compatibi
 
 - [CompactStar engine documentation](https://github.com/Jeanmilost/CompactStar/wiki/CompactStar-engine-documentation)
 - [What I learned with CompactStar Engine](https://github.com/Jeanmilost/CompactStar/wiki/What-I-learned-with-CompactStar-Engine)
-- [How to create low poly animated models with Makehuman and Mixamo](https://github.com/Jeanmilost/CompactStar/wiki/How-to-create-animated-low-poly-models-with-Makehuman-and-Mixamo)
+- [How to create low poly animated models with Makehuman and Mixamo](https://github.com/Jeanmilost/CompactStar/wiki/How-to-create-low-poly-animated-models-with-Makehuman-and-Mixamo)
