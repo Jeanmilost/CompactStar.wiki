@@ -1,6 +1,6 @@
 # Introduction
 
-Below is a very simple method to create low poly animated characters which may be loaded as IQM models with the CompactStar engine.
+Below is a very simple method to create low poly animated characters which may be loaded as IQM models in the CompactStar engine.
 
 # Prerequisites
 
